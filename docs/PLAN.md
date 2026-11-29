@@ -75,7 +75,7 @@ Notas: monedas COP, USD, EUR, MXN y GBP. La caché (Caches/tasas.json) se usa si
 - [x] Animaciones y Reducir movimiento (UX-02, UX-03)
 - [x] Accesibilidad: etiquetas, Dynamic Type (UX-04 a UX-06)
 - [x] Capturas en `docs/screenshots/` (`inicio`, `fijos`, `deudas`, `plan`)
-- [ ] README: requisitos de Xcode, iOS y Swift; MV como tasa mensual; regla del día hábil anterior; red solo para tasas; marcadores `[TU-USUARIO]` y `[ENLACE A TU PERFIL]`
+- [x] README: requisitos de Xcode, iOS y Swift; MV como tasa mensual; regla del día hábil anterior; red solo para tasas; usuario de GitHub y perfil de Workana
 - [x] Diseños: enlaces `*Oscuro.dc.html` rotos en `docs/disenos/oscuro/`
 
-Notas: los textos usan `.fuente(tamaño, peso)` (`@ScaledMetric`), que respeta Dynamic Type hasta XXXL; los tamaños de accesibilidad se limitan a XXXL. Con Reducir movimiento: entrada solo con fundido, sin escala al presionar, y el segmentado, el ✓ y el reordenamiento cambian sin animar. README: falta reemplazar los marcadores de usuario de GitHub y del perfil de Workana.
+Notas: los textos usan `.fuente(tamaño, peso)` (`@ScaledMetric`), que respeta Dynamic Type hasta XXXL; los tamaños de accesibilidad se limitan a XXXL. Con Reducir movimiento: entrada solo con fundido, sin escala al presionar, y el segmentado, el ✓ y el reordenamiento cambian sin animar.

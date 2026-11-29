@@ -120,7 +120,7 @@ docs/
 **Requisitos:** Xcode 27 o superior (el proyecto usa su formato), iOS 17 o superior, Swift 6.
 
 ```bash
-git clone https://github.com/[TU-USUARIO]/MisFinanzas.git
+git clone https://github.com/luiscpineda23/MisFinanzas.git
 cd MisFinanzas
 open MisFinanzas.xcodeproj
 ```
@@ -146,5 +146,6 @@ Ejecuta con **⌘U**.
 
 **Luis Carlos Pineda H.** — Desarrollador iOS Senior
 
+- GitHub: [luiscpineda23](https://github.com/luiscpineda23)
 - LinkedIn: [luis-carlos-pineda-h](https://www.linkedin.com/in/luis-carlos-pineda-h-a10824192/)
-- Workana: [ENLACE A TU PERFIL]
+- Workana: [Perfil](https://www.workana.com/freelancer/96a5ee3e44e8aae5c5c34a3944f86893)
