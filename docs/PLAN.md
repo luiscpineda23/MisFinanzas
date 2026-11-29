@@ -18,10 +18,10 @@ Reglas:
 - [x] Formato de moneda con `FormatStyle.currency` y locale `es_CO` (GEN-03, GEN-04)
 
 ## Fase 1 — Lógica pura (`Calculators/`), con pruebas primero
-- [ ] `InteresCalculator`: tasa mensual EA/MV, interés del mes, abono a capital, meses restantes, fecha final (CALC-01 a CALC-03, DEU-06)
-- [ ] `PlanDePago`: traducción de `simulate()`; las pruebas comparan con el JS del diseño (CALC-04)
-- [ ] `FestivosColombia` + `PeriodoFinanciero`: periodo de una fecha, periodos anteriores, año, día hábil anterior (PER-02 a PER-04)
-- [ ] `FijosCalculator`: pagos al año, mensualizado, % de ingresos, próxima fecha (CALC-05, FIJ-08, FIJ-10)
+- [x] `Interes`: tasa mensual EA/MV, interés del mes, meses restantes (`nil` si la cuota no cubre el interés) (CALC-01 a CALC-03, DEU-06). El abono a capital (`cuota − interés`) y la fecha final (`Calendar.date(byAdding: .month…)`) se calculan donde se usan.
+- [x] `PlanDePago`: traducción de `simulate()`; las pruebas comparan con el JS del diseño (CALC-04)
+- [x] `FestivosColombia` + `PeriodoFinanciero`: periodo de una fecha, periodos anteriores, día hábil anterior (PER-02 a PER-04). Incluye la Virgen de Chiquinquirá (Ley 2578 de 2026): 19 festivos en 2026. El año es el año calendario, así que no necesita función propia.
+- [x] `Frecuencia`: pagos al año, mensualizado, % de ingresos, próxima fecha (CALC-05, FIJ-08, FIJ-10). La frecuencia anual guarda `[día, mes]`.
 
 ## Fase 2 — Modelos y estructura de la app
 - [ ] Modelos SwiftData: `Movimiento`, `Fijo`, `PagoFijo`, `Deuda`, `TipoDeuda`, `Ajustes` (GEN-02, FIJ-05)

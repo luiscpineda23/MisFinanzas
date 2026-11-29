@@ -122,7 +122,7 @@ Cada requisito tiene un ID, su fuente y un criterio de aceptación (**CA**). El 
 | ID | Requisito | Fuente | CA |
 |---|---|---|---|
 | CALC-01 | Tasa mensual: EA → `(1 + EA)^(1/12) − 1`; **MV → se usa directa** (tasa mensual). | R, P:NuevaDeuda | 28,5 % EA → 2,11 % mensual. |
-| CALC-02 | Interés del mes = saldo × tasa mensual; abono a capital = cuota − interés. | R | 8.400.000 al 17,2 % EA → interés de unos 111.700. |
+| CALC-02 | Interés del mes = saldo × tasa mensual; abono a capital = cuota − interés. | R | 8.400.000 al 17,2 % EA → interés de 111.836 (el texto fijo del diseño, 111.700, usa la tasa redondeada a 1,33 %). |
 | CALC-03 | Meses para terminar = `ceil(−log(1 − r·saldo/cuota) / log(1 + r))`; con r = 0, `ceil(saldo/cuota)`; con cuota ≤ interés, sin resultado. | R, P:NuevaDeuda | Préstamo del banco → 27 meses. |
 | CALC-04 | Simulación del plan, cada mes: 1) se causa interés en todas las deudas con saldo, 2) se paga la cuota mínima de cada una, 3) el resto del presupuesto (suma de cuotas + extra) va a las deudas en el orden de la estrategia; una deuda termina cuando el saldo es ≤ 0,5. Tope de 240 meses. | R, P:BolaDeNieve | Con los datos del diseño (Visa, Préstamo, Celular, extra 200.000), da los mismos meses e intereses que el `simulate()` en JS. |
 | CALC-05 | Fijos: pagos al año por frecuencia, mensualizado = monto × pagos / 12, costo anual, % de los ingresos. | P:NuevoFijo | Quincenal de 100.000 → 200.000 al mes. |
