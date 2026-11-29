@@ -20,7 +20,6 @@ struct NuevoFijoView: View {
     @State private var recordatorio: Bool
     @State private var diasAntes: Int
     @State private var confirmarBorrado = false
-    @FocusState private var montoEnfocado: Bool
 
     private let cal = Calendar.current
 
@@ -84,34 +83,15 @@ struct NuevoFijoView: View {
                 }
                 Segmentado(opciones: [(false, "Gasto fijo"), (true, "Ingreso fijo")], seleccion: $esIngreso) { $0 ? .ingreso : .gasto }
 
-                // El campo real es invisible; encima se ve el monto con formato.
                 VStack(spacing: 2) {
                     Text(frecuencia == .mensual ? "Monto mensual" : "Monto por pago")
                         .font(.system(size: 13, weight: .medium)).foregroundStyle(Color.textoSecundario)
-                    ZStack {
-                        Text((esIngreso ? "+ " : "") + monto.moneda(moneda))
-                            .font(.system(size: 38, weight: .heavy))
-                            .foregroundStyle(esIngreso ? Color.ingreso : Color.texto)
-                            .lineLimit(1).minimumScaleFactor(0.5)
-                            .accessibilityHidden(true)
-                        TextField("", text: $digitos)
-                            .accessibilityLabel("Monto")
-                            .keyboardType(.numberPad)
-                            .focused($montoEnfocado)
-                            .foregroundStyle(.clear).tint(.clear)
-                            .multilineTextAlignment(.center)
-                            .accessibilityValue(monto.moneda(moneda))
-                            .onChange(of: digitos) { _, nuevo in
-                                let limpio = String(nuevo.filter(\.isNumber).drop { $0 == "0" }.prefix(Teclado.maxDigitos))
-                                if limpio != nuevo { digitos = limpio }
-                            }
-                    }
+                    CampoMonto(digitos: $digitos, texto: (esIngreso ? "+ " : "") + monto.moneda(moneda),
+                               fuente: .system(size: 38, weight: .heavy), color: esIngreso ? .ingreso : .texto, alineacion: .center)
                 }
                 .padding(.vertical, 4)
-                .contentShape(Rectangle())
-                .onTapGesture { montoEnfocado = true }
 
-                campo("Nombre") {
+                CampoFormulario(titulo: "Nombre") {
                     TextField(esIngreso ? "Ej: Salario, Arriendo que recibo" : "Ej: Arriendo, Internet, Gimnasio", text: $nombre)
                         .font(.system(size: 15, weight: .semibold))
                 }
@@ -134,26 +114,26 @@ struct NuevoFijoView: View {
 
                 HStack(spacing: 10) {
                     switch frecuencia {
-                    case .mensual: campo("Día del mes") { selectorDia($dia1) }
+                    case .mensual: CampoFormulario(titulo: "Día del mes") { SelectorDia(dia: $dia1) }
                     case .quincenal:
-                        campo("Primer día") { selectorDia($dia1) }
-                        campo("Segundo día") { selectorDia($dia2) }
+                        CampoFormulario(titulo: "Primer día") { SelectorDia(dia: $dia1) }
+                        CampoFormulario(titulo: "Segundo día") { SelectorDia(dia: $dia2) }
                     case .semanal:
-                        campo("Día de la semana") {
+                        CampoFormulario(titulo: "Día de la semana") {
                             Picker("Día de la semana", selection: $diaSemana) {
                                 ForEach(1...7, id: \.self) { Text(ResumenFijos.diasSemana[$0 - 1]).tag($0) }
                             }
                             .pickerStyle(.menu).tint(Color.texto).labelsHidden().padding(.leading, -12)
                         }
                     case .anual:
-                        campo("Fecha") {
+                        CampoFormulario(titulo: "Fecha") {
                             DatePicker("Fecha", selection: $fechaAnual, displayedComponents: .date).labelsHidden()
                                 .environment(\.locale, Locale(identifier: "es_CO"))
                         }
                     }
                     if frecuencia != .quincenal {
                         let proxima = frecuencia.proxima(dias: dias, desde: .now, calendar: cal)
-                        campo(esIngreso ? "Próximo ingreso" : "Próximo pago") {
+                        CampoFormulario(titulo: esIngreso ? "Próximo ingreso" : "Próximo pago") {
                             Text("\(Fechas.corta(proxima, calendar: cal)) · \(ResumenFijos.cuando(proxima, hoy: .now, calendar: cal))")
                                 .font(.system(size: 15, weight: .bold)).lineLimit(1).minimumScaleFactor(0.8)
                         }
@@ -254,23 +234,6 @@ struct NuevoFijoView: View {
                 .lineLimit(1).minimumScaleFactor(0.7).contentTransition(.numericText())
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func selectorDia(_ dia: Binding<Int>) -> some View {
-        Picker("Día", selection: dia) {
-            ForEach(1...31, id: \.self) { Text("\($0)").tag($0) }
-        }
-        .pickerStyle(.menu).tint(Color.texto).labelsHidden().padding(.leading, -12)
-    }
-
-    private func campo(_ titulo: String, @ViewBuilder contenido: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(titulo).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.textoSecundario)
-            contenido()
-        }
-        .padding(.horizontal, 14).padding(.vertical, 9)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background(Color.fondo, in: RoundedRectangle(cornerRadius: 14))
     }
 
     private func guardar() {

@@ -3,6 +3,8 @@ import SwiftData
 
 @Model
 final class Deuda {
+    /// Identifica sus notificaciones pendientes.
+    var uuid = UUID()
     var nombre: String
     var saldo: Decimal
     /// Saldo al registrarla; base del "% pagado" (DEU-10).
@@ -29,6 +31,13 @@ final class Deuda {
     }
 
     var tasaMensual: Double { Interes.tasaMensual(tasa, tipo: tipoTasa) }
+
+    var interesDelMes: Decimal { (saldo * Decimal(tasaMensual)).redondeado() }
+
+    /// DEU-11: baja el saldo en el abono a capital del mes (cuota − interés); nunca por debajo de 0.
+    func registrarPago() {
+        saldo = max(0, saldo + interesDelMes - cuota)
+    }
 
     /// Entrada para `PlanDePago` y los demás cálculos en `Double`.
     var paraPlan: PlanDePago.Deuda {
@@ -58,4 +67,11 @@ final class TipoDeuda {
 
 nonisolated extension Decimal {
     var double: Double { NSDecimalNumber(decimal: self).doubleValue }
+
+    /// A 2 decimales: los centavos de USD/EUR; en COP no cambia nada visible.
+    func redondeado(_ escala: Int = 2) -> Decimal {
+        var origen = self, r = Decimal()
+        NSDecimalRound(&r, &origen, escala, .plain)
+        return r
+    }
 }

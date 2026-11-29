@@ -25,4 +25,9 @@ nonisolated enum Interes {
         if r == 0 { return Int((saldo / cuota).rounded(.up)) }
         return Int((-log(1 - r * saldo / cuota) / log(1 + r)).rounded(.up))
     }
+
+    /// Saldo después de pagar una cuota: se causa el interés y se descuenta la cuota (DEU-11).
+    static func saldoTrasPago(saldo: Double, cuota: Double, tasaMensual r: Double) -> Double {
+        max(0, saldo * (1 + r) - cuota)
+    }
 }

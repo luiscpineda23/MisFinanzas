@@ -51,6 +51,14 @@ enum Semilla {
         for f in fijos {
             context.insert(Fijo(nombre: f.0, monto: f.1, esIngreso: f.2, dias: [f.3], recordatorio: f.4))
         }
+        // Las deudas de Deudas.dc.html.
+        let tipos = try context.fetch(FetchDescriptor<TipoDeuda>())
+        let tipo = { (n: String) in tipos.first { $0.nombre == n } }
+        context.insert(Deuda(nombre: "Tarjeta Visa", saldo: 3_200_000, cuota: 620_000, tasa: 0.285, diaPago: 8, tipo: tipo("Tarjeta de crédito")))
+        let prestamo = Deuda(nombre: "Préstamo del banco", saldo: 8_400_000, cuota: 380_000, tasa: 0.172, diaPago: 22, tipo: tipo("Libre inversión"))
+        prestamo.montoInicial = 12_000_000
+        context.insert(prestamo)
+        context.insert(Deuda(nombre: "Celular", saldo: 830_000, cuota: 180_000, tasa: 0.126, diaPago: 15, tipo: tipo("Compra a cuotas")))
         let a = try context.fetch(FetchDescriptor<Ajustes>()).first
         a?.nombre = "Luis Carlos"
         a?.diaInicio = 20

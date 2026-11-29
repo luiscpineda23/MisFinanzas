@@ -33,17 +33,30 @@ struct RaizView: View {
 
     private var pestanas: some View {
         TabView(selection: $pestana) {
-            InicioView().tag(Pestana.inicio).toolbar(.hidden, for: .tabBar)
-            MovimientosView().tag(Pestana.movimientos).toolbar(.hidden, for: .tabBar)
-            FijosView().tag(Pestana.fijos).toolbar(.hidden, for: .tabBar)
-            DeudasView().tag(Pestana.deudas).toolbar(.hidden, for: .tabBar)
+            InicioView().conBarra().tag(Pestana.inicio)
+            MovimientosView().conBarra().tag(Pestana.movimientos)
+            FijosView().conBarra().tag(Pestana.fijos)
+            // Deudas reserva el espacio dentro de su NavigationStack (ver `espacioBarra`).
+            DeudasView().toolbar(.hidden, for: .tabBar).tag(Pestana.deudas)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        .overlay(alignment: .bottom) {
             BarraDePestanas(seleccion: $pestana) { nuevoMovimiento = true }
         }
         .sheet(isPresented: $nuevoMovimiento) {
             NuevoMovimientoView()
         }
+    }
+}
+
+extension View {
+    /// Reserva el alto de la barra de pestañas propia, que flota encima del contenido. Un inset puesto
+    /// en el TabView o en un NavigationStack no llega a las pantallas apiladas: cada una lo pone.
+    func espacioBarra() -> some View {
+        safeAreaInset(edge: .bottom, spacing: 0) { Color.clear.frame(height: 56) }
+    }
+
+    fileprivate func conBarra() -> some View {
+        toolbar(.hidden, for: .tabBar).espacioBarra()
     }
 }
 

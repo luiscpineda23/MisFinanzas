@@ -55,6 +55,33 @@ final class CapturasUITests: XCTestCase {
         captura("editar-fijo")
     }
 
+    func testDeudas() {
+        app.buttons["Deudas"].tap()
+        captura("deudas")
+        app.buttons["Bola de nieve"].tap()
+        captura("deudas-bola")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Préstamo del banco'")).firstMatch.tap()
+        captura("detalle-deuda")
+        app.swipeUp()
+        app.buttons["Registrar pago"].tap()
+        // El botón del diálogo de confirmación.
+        let confirmar = app.buttons.matching(NSPredicate(format: "label == 'Registrar pago'"))
+        _ = confirmar.element(boundBy: 1).waitForExistence(timeout: 2)
+        confirmar.allElementsBoundByIndex.first { $0.isHittable }!.tap()
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS '8.131.83'")).firstMatch.waitForExistence(timeout: 2))
+        app.buttons["Simular abono"].tap()
+        captura("plan-de-pago")
+        app.buttons["Volver"].tap()
+        app.buttons["Volver"].tap()
+        app.buttons["Agregar deuda"].tap()
+        captura("nueva-deuda")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Tipo de deuda'")).firstMatch.tap()
+        app.textFields["Buscar o crear tipo"].tap()
+        app.textFields["Buscar o crear tipo"].typeText("vehiculo")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Crédito de vehículo'")).firstMatch.exists)
+        captura("selector-tipo")
+    }
+
     private func captura(_ nombre: String) {
         sleep(1) // deja terminar las animaciones
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())

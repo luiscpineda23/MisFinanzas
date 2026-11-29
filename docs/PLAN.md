@@ -46,10 +46,12 @@ Notas: la lógica vive en `ViewModels/ResumenMovimientos.swift`, `Calculators/Te
 Notas: los totales usan el monto mensualizado (un quincenal de 100.000 pesa 200.000 al mes). La misma hoja sirve para editar y eliminar (se abre al tocar la fila). Los avisos se recalculan todos juntos (`Notificaciones.sincronizar`) al guardar, borrar, marcar ✓, cambiar la campana y al volver a la app: 2 por fijo, a las 9:00, y se omiten los de pagos ya marcados en el periodo actual.
 
 ## Fase 5 — Deudas
-- [ ] Pantalla Deudas: tarjeta de intereses, estrategia, lista ordenada (DEU-01 a DEU-03, DEU-13)
-- [ ] Hoja Nueva deuda con vista previa y selector de tipo (DEU-04 a DEU-09)
-- [ ] Detalle de deuda y Registrar pago (DEU-10, DEU-11)
-- [ ] Plan de pago con abono extra (DEU-12)
+- [x] Pantalla Deudas: tarjeta de intereses, estrategia, lista ordenada (DEU-01 a DEU-03, DEU-13)
+- [x] Hoja Nueva deuda con vista previa y selector de tipo (DEU-04 a DEU-09)
+- [x] Detalle de deuda y Registrar pago (DEU-10, DEU-11)
+- [x] Plan de pago con abono extra (DEU-12)
+
+Notas: la estrategia (Avalancha/Bola de nieve) se comparte entre la lista y el plan y se recuerda (`@AppStorage`). "Registrar pago" pide confirmación y baja el saldo en cuota − interés del mes; no crea un movimiento. La misma hoja sirve para editar y eliminar; si el saldo editado supera el monto inicial, el monto inicial sube. Los recordatorios de cuotas (3 días antes) van en `Notificaciones.sincronizar` junto con los de fijos. Cada pantalla apilada en un NavigationStack reserva el alto de la barra de pestañas con `espacioBarra()`.
 
 ## Fase 6 — Inicio
 - [ ] Saludo, periodo, avatar (INI-01, INI-02)

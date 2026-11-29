@@ -74,6 +74,67 @@ struct Chip: View {
     }
 }
 
+/// Campo de formulario de las hojas: título pequeño sobre el contenido, fondo `fondo`.
+struct CampoFormulario<Contenido: View>: View {
+    let titulo: String
+    @ViewBuilder let contenido: Contenido
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(titulo).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.textoSecundario)
+            contenido
+        }
+        .padding(.horizontal, 14).padding(.vertical, 9)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .background(Color.fondo, in: RoundedRectangle(cornerRadius: 14))
+    }
+}
+
+/// Monto escrito con el teclado numérico y mostrado con formato de moneda: el campo real es invisible
+/// y encima se ve `texto`. Solo dígitos, sin ceros a la izquierda y como máximo 10.
+struct CampoMonto: View {
+    @Binding var digitos: String
+    let texto: String
+    var etiqueta = "Monto"
+    var fuente = Font.system(size: 15, weight: .bold)
+    var color = Color.texto
+    var alineacion = Alignment.leading
+    @FocusState private var enfocado: Bool
+
+    var body: some View {
+        ZStack(alignment: alineacion) {
+            Text(texto).font(fuente).foregroundStyle(color)
+                .lineLimit(1).minimumScaleFactor(0.5)
+                .accessibilityHidden(true)
+            TextField("", text: $digitos)
+                .keyboardType(.numberPad)
+                .focused($enfocado)
+                .foregroundStyle(.clear).tint(.clear)
+                .multilineTextAlignment(alineacion == .center ? .center : .leading)
+                .accessibilityLabel(etiqueta)
+                .accessibilityValue(texto)
+                .onChange(of: digitos) { _, nuevo in
+                    let limpio = String(nuevo.filter(\.isNumber).drop { $0 == "0" }.prefix(Teclado.maxDigitos))
+                    if limpio != nuevo { digitos = limpio }
+                }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { enfocado = true }
+    }
+}
+
+/// Día del mes de 1 a 31 en un menú.
+struct SelectorDia: View {
+    @Binding var dia: Int
+
+    var body: some View {
+        Picker("Día", selection: $dia) {
+            ForEach(1...31, id: \.self) { Text("\($0)").tag($0) }
+        }
+        .pickerStyle(.menu).tint(Color.texto).labelsHidden().padding(.leading, -12)
+    }
+}
+
 /// Barra horizontal apilada (gastos por categoría, capital vs. intereses).
 struct BarraApilada: View {
     let partes: [(fraccion: Double, color: Color)]

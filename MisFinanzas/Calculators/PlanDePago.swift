@@ -26,13 +26,17 @@ nonisolated enum PlanDePago {
 
     static let tope = 240
 
+    /// Índices en orden de pago (DEU-02). `sorted` es estable, igual que Array.sort en JS.
+    static func prioridad(_ deudas: [Deuda], _ estrategia: Estrategia) -> [Int] {
+        deudas.indices.sorted {
+            estrategia == .avalancha ? deudas[$0].tasaMensual > deudas[$1].tasaMensual : deudas[$0].saldo < deudas[$1].saldo
+        }
+    }
+
     static func simular(_ deudas: [Deuda], estrategia: Estrategia, extra: Double) -> Resultado {
         var saldos = deudas.map(\.saldo)
         var fin = Array(repeating: 0, count: deudas.count)
-        // sorted es estable, igual que Array.sort en JS.
-        let orden = deudas.indices.sorted {
-            estrategia == .avalancha ? deudas[$0].tasaMensual > deudas[$1].tasaMensual : deudas[$0].saldo < deudas[$1].saldo
-        }
+        let orden = prioridad(deudas, estrategia)
         let presupuesto = deudas.reduce(0) { $0 + $1.cuota } + extra
         var mes = 0
         var intereses = 0.0
