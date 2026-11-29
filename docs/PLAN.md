@@ -24,10 +24,10 @@ Reglas:
 - [x] `Frecuencia`: pagos al año, mensualizado, % de ingresos, próxima fecha (CALC-05, FIJ-08, FIJ-10). La frecuencia anual guarda `[día, mes]`.
 
 ## Fase 2 — Modelos y estructura de la app
-- [ ] Modelos SwiftData: `Movimiento`, `Fijo`, `PagoFijo`, `Deuda`, `TipoDeuda`, `Ajustes` (GEN-02, FIJ-05)
-- [ ] Datos iniciales: tipos de deuda predeterminados y `Ajustes` único (DEU-08)
-- [ ] `TabView` con 5 pestañas y el `+` central (GEN-06)
-- [ ] Bloqueo con Face ID y alternativa del código (SEG-01 a SEG-03)
+- [x] Modelos SwiftData: `Movimiento`, `Fijo`, `PagoFijo`, `Deuda`, `TipoDeuda`, `Ajustes` (GEN-02, FIJ-05). Montos en `Decimal`; `Decimal.double` para los cálculos.
+- [x] Datos iniciales: tipos de deuda predeterminados y `Ajustes` único (DEU-08), cargados antes del primer frame
+- [x] `TabView` con la barra del sistema oculta, barra propia con el `+` central (GEN-06); pestañas provisionales
+- [x] Bloqueo con Face ID y alternativa del código (SEG-01 a SEG-03); se vuelve a bloquear al pasar a segundo plano. Apariencia claro/oscuro/automática aplicada desde `Ajustes` (AJU-04).
 
 ## Fase 3 — Movimientos
 - [ ] Componentes: tarjeta, fila de lista, chip, selector segmentado, hoja inferior, teclado numérico (UX-01)

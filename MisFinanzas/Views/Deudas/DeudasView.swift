@@ -1,14 +1,12 @@
 import SwiftUI
 
-struct ContentView: View {
+// Provisional: se construye en su fase de docs/PLAN.md.
+struct DeudasView: View {
     var body: some View {
-        Text(Decimal(2_450_000).moneda())
+        Text("Deudas")
+            .font(.system(size: 26, weight: .heavy))
             .foregroundStyle(Color.texto)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.fondo)
     }
-}
-
-#Preview {
-    ContentView()
 }
