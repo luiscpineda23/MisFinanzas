@@ -72,10 +72,10 @@ struct NuevoFijoView: View {
         ScrollView {
             VStack(spacing: 13) {
                 HStack {
-                    Text(titulo).font(.system(size: 20, weight: .heavy))
+                    Text(titulo).fuente(20, .heavy)
                     Spacer()
                     Button { cerrar() } label: {
-                        Image(systemName: "xmark").font(.system(size: 15, weight: .bold))
+                        Image(systemName: "xmark").fuente(15, .bold)
                             .frame(width: 40, height: 40)
                             .background(Color.superficieSuave, in: Circle())
                     }
@@ -85,7 +85,7 @@ struct NuevoFijoView: View {
 
                 VStack(spacing: 2) {
                     Text(frecuencia == .mensual ? "Monto mensual" : "Monto por pago")
-                        .font(.system(size: 13, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                        .fuente(13, .medium).foregroundStyle(Color.textoSecundario)
                     CampoMonto(digitos: $digitos, texto: (esIngreso ? "+ " : "") + monto.moneda(moneda),
                                fuente: .system(size: 38, weight: .heavy), color: esIngreso ? .ingreso : .texto, alineacion: .center)
                 }
@@ -93,15 +93,15 @@ struct NuevoFijoView: View {
 
                 CampoFormulario(titulo: "Nombre") {
                     TextField(esIngreso ? "Ej: Salario, Arriendo que recibo" : "Ej: Arriendo, Internet, Gimnasio", text: $nombre)
-                        .font(.system(size: 15, weight: .semibold))
+                        .fuente(15, .semibold)
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Se repite").font(.system(size: 12, weight: .bold)).foregroundStyle(Color.textoSecundario).padding(.leading, 2)
+                    Text("Se repite").fuente(12, .bold).foregroundStyle(Color.textoSecundario).padding(.leading, 2)
                     HStack(spacing: 6) {
                         ForEach(Frecuencia.allCases, id: \.self) { f in
-                            Button { withAnimation(.snappy) { frecuencia = f } } label: {
-                                Text(f.rawValue.capitalized).font(.system(size: 13, weight: .bold))
+                            Button { withAnimation(.movimiento(.snappy)) { frecuencia = f } } label: {
+                                Text(f.rawValue.capitalized).fuente(13, .bold)
                                     .foregroundStyle(f == frecuencia ? tinte.fuerte : Color.textoSecundario)
                                     .frame(maxWidth: .infinity, minHeight: 36)
                                     .background(f == frecuencia ? tinte.suave : Color.fondo, in: RoundedRectangle(cornerRadius: 12))
@@ -135,7 +135,7 @@ struct NuevoFijoView: View {
                         let proxima = frecuencia.proxima(dias: dias, desde: .now, calendar: cal)
                         CampoFormulario(titulo: esIngreso ? "Próximo ingreso" : "Próximo pago") {
                             Text("\(Fechas.corta(proxima, calendar: cal)) · \(ResumenFijos.cuando(proxima, hoy: .now, calendar: cal))")
-                                .font(.system(size: 15, weight: .bold)).lineLimit(1).minimumScaleFactor(0.8)
+                                .fuente(15, .bold).lineLimit(1).minimumScaleFactor(0.8)
                         }
                     }
                 }
@@ -145,7 +145,7 @@ struct NuevoFijoView: View {
                 tarjetaResumen
 
                 Button(action: guardar) {
-                    Text(esIngreso ? "Guardar ingreso fijo" : "Guardar gasto fijo").font(.system(size: 16, weight: .heavy))
+                    Text(esIngreso ? "Guardar ingreso fijo" : "Guardar gasto fijo").fuente(16, .heavy)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity, minHeight: 56)
                         .background(Color.acento.opacity(listo ? 1 : 0.4), in: RoundedRectangle(cornerRadius: 18))
@@ -155,7 +155,7 @@ struct NuevoFijoView: View {
 
                 if fijo != nil {
                     Button("Eliminar", role: .destructive) { confirmarBorrado = true }
-                        .font(.system(size: 15, weight: .bold)).foregroundStyle(Color.gasto)
+                        .fuente(15, .bold).foregroundStyle(Color.gasto)
                         .confirmationDialog("¿Eliminar \(nombre)?", isPresented: $confirmarBorrado, titleVisibility: .visible) {
                             Button("Eliminar", role: .destructive, action: borrar)
                         } message: {
@@ -180,26 +180,26 @@ struct NuevoFijoView: View {
         let d = diasAntes == 1 ? "1 día" : "\(diasAntes) días"
         return HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Recordatorio").font(.system(size: 14, weight: .bold))
+                Text("Recordatorio").fuente(14, .bold)
                 Text(recordatorio ? (esIngreso ? "Te aviso \(d) antes de que llegue" : "Te aviso \(d) antes de pagar") : "Sin recordatorio")
-                    .font(.system(size: 12)).foregroundStyle(Color.textoSecundario)
+                    .fuente(12).foregroundStyle(Color.textoSecundario)
             }
             Spacer()
             if recordatorio {
                 HStack(spacing: 0) {
                     Button { diasAntes = max(1, diasAntes - 1) } label: { Text("−").frame(width: 34, height: 34) }
                         .accessibilityLabel("Menos días").disabled(diasAntes == 1)
-                    Text("\(diasAntes)").font(.system(size: 14, weight: .heavy)).frame(minWidth: 20)
+                    Text("\(diasAntes)").fuente(14, .heavy).frame(minWidth: 20)
                         .contentTransition(.numericText())
                     Button { diasAntes = min(10, diasAntes + 1) } label: { Text("+").frame(width: 34, height: 34) }
                         .accessibilityLabel("Más días").disabled(diasAntes == 10)
                 }
-                .font(.system(size: 18, weight: .bold))
+                .fuente(18, .bold)
                 .buttonStyle(.plain)
                 .background(Color.fondo, in: RoundedRectangle(cornerRadius: 12))
                 .transition(.scale.combined(with: .opacity))
             }
-            Toggle("Recordatorio", isOn: $recordatorio.animation(.snappy)).labelsHidden().tint(Color.exito)
+            Toggle("Recordatorio", isOn: $recordatorio.animation(.movimiento(.snappy))).labelsHidden().tint(Color.exito)
         }
         .padding(.horizontal, 4)
     }
@@ -229,8 +229,8 @@ struct NuevoFijoView: View {
 
     private func dato(_ titulo: String, _ valor: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(titulo).font(.system(size: 11)).foregroundStyle(Color.textoSecundario)
-            Text(valor).font(.system(size: 16, weight: .heavy)).foregroundStyle(tinte.fuerte)
+            Text(titulo).fuente(11).foregroundStyle(Color.textoSecundario)
+            Text(valor).fuente(16, .heavy).foregroundStyle(tinte.fuerte)
                 .lineLimit(1).minimumScaleFactor(0.7).contentTransition(.numericText())
         }
         .frame(maxWidth: .infinity, alignment: .leading)

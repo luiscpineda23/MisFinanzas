@@ -15,12 +15,12 @@ struct BloqueoView: View {
         VStack(spacing: 0) {
             VStack(spacing: 14) {
                 Image(systemName: "wallet.pass")
-                    .font(.system(size: 34, weight: .semibold))
+                    .fuente(34, .semibold)
                     .foregroundStyle(Color.acento)
                     .frame(width: 76, height: 76)
                     .background(.white, in: RoundedRectangle(cornerRadius: 24))
-                Text("MisFinanzas").font(.system(size: 26, weight: .heavy))
-                Text("Tus finanzas, protegidas").font(.system(size: 15, weight: .medium))
+                Text("MisFinanzas").fuente(26, .heavy)
+                Text("Tus finanzas, protegidas").fuente(15, .medium)
             }
             .padding(.top, 72)
 
@@ -29,8 +29,8 @@ struct BloqueoView: View {
                 .accessibilityLabel("Desbloquear con Face ID")
                 .disabled(paso != .reposo)
             VStack(spacing: 6) {
-                Text(textos.0).font(.system(size: 20, weight: .heavy))
-                Text(textos.1).font(.system(size: 14, weight: .medium)).frame(maxWidth: 260)
+                Text(textos.0).fuente(20, .heavy)
+                Text(textos.1).fuente(14, .medium).frame(maxWidth: 260)
             }
             .multilineTextAlignment(.center)
             .padding(.top, 26)
@@ -39,7 +39,7 @@ struct BloqueoView: View {
             VStack(spacing: 10) {
                 if paso == .listo {
                     Button(action: entrar) {
-                        Text("Entrar").font(.system(size: 16, weight: .heavy))
+                        Text("Entrar").fuente(16, .heavy)
                             .foregroundStyle(Color.acento)
                             .frame(maxWidth: .infinity, minHeight: 56)
                             .background(.white, in: RoundedRectangle(cornerRadius: 18))
@@ -47,7 +47,7 @@ struct BloqueoView: View {
                     .transition(.scale.combined(with: .opacity))
                 } else {
                     Button { autenticar(.deviceOwnerAuthentication) } label: {
-                        Text("Usar código de acceso").font(.system(size: 15, weight: .bold))
+                        Text("Usar código de acceso").fuente(15, .bold)
                             .frame(maxWidth: .infinity, minHeight: 52)
                             .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(.white.opacity(0.55), lineWidth: 1.5))
                     }
@@ -88,13 +88,13 @@ struct BloqueoView: View {
             }
             if paso == .listo {
                 Image(systemName: "checkmark")
-                    .font(.system(size: 40, weight: .bold))
+                    .fuente(40, .bold)
                     .foregroundStyle(Color.exito)
                     .frame(width: 84, height: 84)
                     .background(.white, in: Circle())
                     .transition(.scale(scale: 0.4).combined(with: .opacity))
             } else {
-                Image(systemName: "faceid").font(.system(size: 64, weight: .light))
+                Image(systemName: "faceid").fuente(64, .light)
             }
             if paso == .escaneando && !sinMovimiento {
                 LineaDeEscaneo()

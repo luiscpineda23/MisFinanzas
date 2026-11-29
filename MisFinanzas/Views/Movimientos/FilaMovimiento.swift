@@ -9,19 +9,19 @@ struct FilaMovimiento: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: Self.icono(m))
-                .font(.system(size: 17, weight: .semibold))
+                .fuente(17, .semibold)
                 .foregroundStyle(m.esIngreso ? Color.ingreso : Color.gasto)
                 .frame(width: 38, height: 38)
                 .background(m.esIngreso ? Color.ingresoFondo : Color.gastoFondo, in: RoundedRectangle(cornerRadius: 13))
             VStack(alignment: .leading, spacing: 1) {
-                Text(m.nota.isEmpty ? m.categoria : m.nota).font(.system(size: 14, weight: .semibold))
+                Text(m.nota.isEmpty ? m.categoria : m.nota).fuente(14, .semibold)
                 Text(subtitulo)
-                    .font(.system(size: 12)).foregroundStyle(Color.textoSecundario)
+                    .fuente(12).foregroundStyle(Color.textoSecundario)
             }
             .lineLimit(1)
             Spacer(minLength: 8)
             Text(m.montoConSigno.monedaConSigno(moneda))
-                .font(.system(size: 15, weight: .bold))
+                .fuente(15, .bold)
                 .foregroundStyle(m.esIngreso ? Color.ingreso : Color.texto)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)

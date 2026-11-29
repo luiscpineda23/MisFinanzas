@@ -28,18 +28,19 @@ struct InicioView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    encabezado
-                    balance
-                    proximosPagos
-                    if deudas.contains(where: { $0.saldo > 0 }) { intereses }
+                    encabezado.entrada(0)
+                    balance.entrada(1)
+                    proximosPagos.entrada(2)
+                    if deudas.contains(where: { $0.saldo > 0 }) { intereses.entrada(3) }
                     if let m = movimientos.first {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Últimos movimientos").font(.system(size: 17, weight: .bold))
+                            Text("Últimos movimientos").fuente(17, .bold)
                             FilaMovimiento(m: m, moneda: moneda, conFecha: true)
                                 .padding(.horizontal, 14).padding(.vertical, 2)
                                 .background(Color.superficie, in: RoundedRectangle(cornerRadius: 20))
                                 .onTapGesture { irA(.movimientos) }
                         }
+                        .entrada(4)
                     }
                 }
                 .foregroundStyle(Color.texto)
@@ -62,11 +63,11 @@ struct InicioView: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(a?.nombre.isEmpty == false ? "Hola, \(a!.nombre)" : "Hola")
-                    .font(.system(size: 14)).foregroundStyle(Color.textoSecundario)
+                    .fuente(14).foregroundStyle(Color.textoSecundario)
                 Button { selectorAbierto = true } label: {
                     HStack(spacing: 6) {
-                        Text(titulo).font(.system(size: 22, weight: .heavy))
-                        Image(systemName: "chevron.down").font(.system(size: 14, weight: .bold))
+                        Text(titulo).fuente(22, .heavy)
+                        Image(systemName: "chevron.down").fuente(14, .bold)
                     }
                 }
                 .buttonStyle(EstiloPresion())
@@ -74,7 +75,7 @@ struct InicioView: View {
             }
             Spacer()
             Button { enAjustes = true } label: {
-                Text(a?.iniciales ?? "?").font(.system(size: 15, weight: .bold)).foregroundStyle(Color.acentoTexto)
+                Text(a?.iniciales ?? "?").fuente(15, .bold).foregroundStyle(Color.acentoTexto)
                     .frame(width: 44, height: 44)
                     .background(Color.acentoSuave, in: Circle())
             }
@@ -107,8 +108,8 @@ struct InicioView: View {
         return VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(esAno ? "Balance del año" : "Balance del periodo")
-                    .font(.system(size: 14, weight: .medium))
-                Text(b < 0 ? b.monedaConSigno(moneda) : b.moneda(moneda)).font(.system(size: 36, weight: .heavy))
+                    .fuente(14, .medium)
+                Text(b < 0 ? b.monedaConSigno(moneda) : b.moneda(moneda)).fuente(36, .heavy)
                     .lineLimit(1).minimumScaleFactor(0.6).contentTransition(.numericText())
             }
             HStack(spacing: 10) {
@@ -125,8 +126,8 @@ struct InicioView: View {
 
     private func mini(_ titulo: String, _ valor: Decimal) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(titulo).font(.system(size: 12, weight: .medium))
-            Text(valor.moneda(moneda)).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(titulo).fuente(12, .medium)
+            Text(valor.moneda(moneda)).fuente(16, .bold).lineLimit(1).minimumScaleFactor(0.7)
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -138,13 +139,13 @@ struct InicioView: View {
         let pagos = ResumenInicio.proximosPagos(fijos: fijos, deudas: deudas, periodo: actual, calendar: cal)
         return VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Próximos pagos").font(.system(size: 17, weight: .bold))
+                Text("Próximos pagos").fuente(17, .bold)
                 Spacer()
-                Button("Ver todos") { irA(.fijos) }.font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.acentoTexto)
+                Button("Ver todos") { irA(.fijos) }.fuente(14, .semibold).foregroundStyle(Color.acentoTexto)
             }
             if pagos.isEmpty {
                 Text("No tienes pagos pendientes. Agrega tus gastos fijos en Fijos.")
-                    .font(.system(size: 13, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                    .fuente(13, .medium).foregroundStyle(Color.textoSecundario)
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
@@ -163,12 +164,12 @@ struct InicioView: View {
         return Button { irA(p.esDeuda ? .deudas : .fijos) } label: {
             VStack(alignment: .leading, spacing: 8) {
                 Text(ResumenFijos.cuando(p.fecha, hoy: .now, calendar: cal))
-                    .font(.system(size: 11, weight: .bold))
+                    .fuente(11, .bold)
                     .foregroundStyle(pronto ? Color.gasto : Color.textoSecundario)
                     .padding(.horizontal, 8).padding(.vertical, 3)
                     .background(pronto ? Color.gastoFondo : Color.superficieSuave, in: Capsule())
-                Text(p.nombre).font(.system(size: 14, weight: .semibold)).lineLimit(1)
-                Text(p.monto.moneda(moneda)).font(.system(size: 15, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(p.nombre).fuente(14, .semibold).lineLimit(1)
+                Text(p.monto.moneda(moneda)).fuente(15, .heavy).lineLimit(1).minimumScaleFactor(0.7)
             }
             .padding(14)
             .frame(width: 132, alignment: .leading)
@@ -188,11 +189,11 @@ struct InicioView: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Intereses de tus deudas este mes").font(.system(size: 13, weight: .medium)).foregroundStyle(Color.textoSecundario)
-                        Text(interes.moneda(moneda)).font(.system(size: 24, weight: .heavy))
+                        Text("Intereses de tus deudas este mes").fuente(13, .medium).foregroundStyle(Color.textoSecundario)
+                        Text(interes.moneda(moneda)).fuente(24, .heavy)
                     }
                     Spacer()
-                    Image(systemName: "chevron.right").font(.system(size: 15, weight: .bold)).foregroundStyle(Color.textoSecundario)
+                    Image(systemName: "chevron.right").fuente(15, .bold).foregroundStyle(Color.textoSecundario)
                 }
                 BarraApilada(partes: [(1 - fi, Color.acento), (fi, Color.gastoBarra)])
                 HStack {
@@ -200,7 +201,7 @@ struct InicioView: View {
                     Spacer()
                     Text("Intereses \(ResumenDeudas.porcentaje(fi, decimales: 0))").fontWeight(.bold).foregroundStyle(Color.gasto)
                 }
-                .font(.system(size: 12, weight: .medium))
+                .fuente(12, .medium)
             }
             .tarjeta(radio: 22, padding: 16)
         }

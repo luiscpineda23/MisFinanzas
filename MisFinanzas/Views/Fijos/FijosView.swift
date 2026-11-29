@@ -37,28 +37,28 @@ struct FijosView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
-                    Text("Fijos").font(.system(size: 26, weight: .heavy))
+                    Text("Fijos").fuente(26, .heavy)
                     Spacer()
                     Button { hoja = .nuevo(esIngreso: ingresos) } label: {
-                        Image(systemName: "plus").font(.system(size: 18, weight: .bold))
+                        Image(systemName: "plus").fuente(18, .bold)
                             .frame(width: 44, height: 44)
                             .background(Color.superficie, in: RoundedRectangle(cornerRadius: 14))
                     }
                     .buttonStyle(EstiloPresion())
                     .accessibilityLabel(ingresos ? "Agregar ingreso fijo" : "Agregar gasto fijo")
                 }
-                Segmentado(opciones: [(false, "Gastos"), (true, "Ingresos")], seleccion: $ingresos)
-                resumen(p)
+                Segmentado(opciones: [(false, "Gastos"), (true, "Ingresos")], seleccion: $ingresos).entrada(1)
+                resumen(p).entrada(2)
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text("Este mes").font(.system(size: 17, weight: .bold))
+                        Text("Este mes").fuente(17, .bold)
                         Spacer()
                         Text(ingresos ? "Toca ✓ cuando lo recibas" : "Toca ✓ para marcar como pagado")
-                            .font(.system(size: 13, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                            .fuente(13, .medium).foregroundStyle(Color.textoSecundario)
                     }
                     if lista.isEmpty {
                         Text(ingresos ? "Aún no tienes ingresos fijos. Toca + para agregar uno." : "Aún no tienes gastos fijos. Toca + para agregar uno.")
-                            .font(.system(size: 14, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                            .fuente(14, .medium).foregroundStyle(Color.textoSecundario)
                             .frame(maxWidth: .infinity).padding(.top, 24)
                     } else {
                         VStack(spacing: 0) {
@@ -98,13 +98,13 @@ struct FijosView: View {
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(ingresos ? "Ingresos fijos del mes" : "Comprometido este mes")
-                        .font(.system(size: 13, weight: .medium)).foregroundStyle(Color.textoSecundario)
-                    Text(total.moneda(moneda)).font(.system(size: 26, weight: .heavy))
+                        .fuente(13, .medium).foregroundStyle(Color.textoSecundario)
+                    Text(total.moneda(moneda)).fuente(26, .heavy)
                         .lineLimit(1).minimumScaleFactor(0.6).contentTransition(.numericText())
                 }
                 Spacer()
                 Text(ingresos ? "+ ingresos variables" : "de \(ingresosFijos.moneda(moneda))")
-                    .font(.system(size: 13, weight: .medium)).foregroundStyle(Color.textoSecundario).padding(.bottom, 4)
+                    .fuente(13, .medium).foregroundStyle(Color.textoSecundario).padding(.bottom, 4)
             }
             GeometryReader { g in
                 Capsule().fill(Color.acentoSuave)
@@ -120,7 +120,7 @@ struct FijosView: View {
                 Spacer()
                 Text("\(ingresos ? "Recibido" : "Pagado"): \(hecho.moneda(moneda))").foregroundStyle(Color.ingreso)
             }
-            .font(.system(size: 12, weight: .semibold))
+            .fuente(12, .semibold)
         }
         .tarjeta(radio: 24, padding: 18)
     }
@@ -138,7 +138,7 @@ struct FijosView: View {
                     Circle().strokeBorder(pagado ? Color.exito : Color.textoSecundario.opacity(0.45), lineWidth: 2)
                         .background(Circle().fill(pagado ? Color.exito : .clear))
                     if pagado {
-                        Image(systemName: "checkmark").font(.system(size: 13, weight: .heavy)).foregroundStyle(.white)
+                        Image(systemName: "checkmark").fuente(13, .heavy).foregroundStyle(.white)
                             .transition(.scale.combined(with: .opacity))
                     }
                 }
@@ -153,14 +153,14 @@ struct FijosView: View {
             Button { hoja = .editar(f) } label: {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(f.nombre).font(.system(size: 14, weight: .semibold)).foregroundStyle(colorNombre)
+                        Text(f.nombre).fuente(14, .semibold).foregroundStyle(colorNombre)
                             .strikethrough(pagado && !f.esIngreso)
-                        Text(estado).font(.system(size: 12, weight: .semibold)).foregroundStyle(colorEstado)
+                        Text(estado).fuente(12, .semibold).foregroundStyle(colorEstado)
                     }
                     .lineLimit(1)
                     Spacer(minLength: 4)
                     Text((f.esIngreso ? "+ " : "") + f.monto.moneda(moneda))
-                        .font(.system(size: 15, weight: .bold)).foregroundStyle(colorNombre)
+                        .fuente(15, .bold).foregroundStyle(colorNombre)
                         .lineLimit(1).minimumScaleFactor(0.7)
                 }
                 .contentShape(Rectangle())
@@ -170,7 +170,7 @@ struct FijosView: View {
 
             Button { alternarRecordatorio(f) } label: {
                 Image(systemName: f.recordatorio ? "bell.fill" : "bell.slash")
-                    .font(.system(size: 14, weight: .semibold))
+                    .fuente(14, .semibold)
                     .foregroundStyle(f.recordatorio ? Color.acentoTexto : Color.textoSecundario)
                     .frame(width: 34, height: 34)
                     .background(f.recordatorio ? Color.acentoSuave : Color.superficieSuave, in: RoundedRectangle(cornerRadius: 12))
@@ -184,7 +184,7 @@ struct FijosView: View {
 
     /// FIJ-05: la marca vive en un `PagoFijo` del periodo actual.
     private func marcar(_ f: Fijo) {
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) {
+        withAnimation(.movimiento(.spring(response: 0.35, dampingFraction: 0.5))) {
             if let pago = f.pagos.first(where: { $0.inicioPeriodo == periodo.inicio }) {
                 contexto.delete(pago)
             } else {

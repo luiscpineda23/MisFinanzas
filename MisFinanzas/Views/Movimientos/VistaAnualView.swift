@@ -19,8 +19,8 @@ struct VistaAnualView: View {
         let tasa = resumen.ingresos > 0 ? Int(((resumen.ahorro / resumen.ingresos).double * 100).rounded()) : 0
         return VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Ahorro del año · \(tasa)% de tus ingresos").font(.system(size: 13, weight: .medium))
-                Text(resumen.ahorro.moneda(moneda)).font(.system(size: 30, weight: .heavy))
+                Text("Ahorro del año · \(tasa)% de tus ingresos").fuente(13, .medium)
+                Text(resumen.ahorro.moneda(moneda)).fuente(30, .heavy)
                     .lineLimit(1).minimumScaleFactor(0.6)
             }
             HStack(spacing: 10) {
@@ -37,8 +37,8 @@ struct VistaAnualView: View {
 
     private func mini(_ titulo: String, _ valor: Decimal) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(titulo).font(.system(size: 12, weight: .medium))
-            Text(valor.moneda(moneda)).font(.system(size: 15, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(titulo).fuente(12, .medium)
+            Text(valor.moneda(moneda)).fuente(15, .bold).lineLimit(1).minimumScaleFactor(0.7)
         }
         .padding(.horizontal, 12).padding(.vertical, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -51,10 +51,10 @@ struct VistaAnualView: View {
                                              gastos: $0.gastos.double, actual: $0.periodo == actual) }
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Gastos por periodo").font(.system(size: 14, weight: .bold))
+                Text("Gastos por periodo").fuente(14, .bold)
                 Spacer()
                 Text("Promedio \((resumen.gastos / 12).moneda(moneda))/mes")
-                    .font(.system(size: 12, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                    .fuente(12, .medium).foregroundStyle(Color.textoSecundario)
             }
             Chart(barras, id: \.mes) { b in
                 BarMark(x: .value("Periodo", b.mes), y: .value("Gastos", b.gastos))
@@ -65,7 +65,7 @@ struct VistaAnualView: View {
             .chartXAxis {
                 AxisMarks { v in
                     AxisValueLabel {
-                        Text((v.as(String.self) ?? "").prefix(1).uppercased()).font(.system(size: 10, weight: .bold))
+                        Text((v.as(String.self) ?? "").prefix(1).uppercased()).fuente(10, .bold)
                     }
                 }
             }
@@ -78,16 +78,16 @@ struct VistaAnualView: View {
     private var categorias: some View {
         let maximo = resumen.categorias.first?.total ?? 1
         return VStack(alignment: .leading, spacing: 0) {
-            Text("Gastos del año por categoría").font(.system(size: 14, weight: .bold)).padding(.vertical, 4)
+            Text("Gastos del año por categoría").fuente(14, .bold).padding(.vertical, 4)
             ForEach(resumen.categorias.indices, id: \.self) { i in
                 let c = resumen.categorias[i]
                 VStack(spacing: 4) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(c.categoria).font(.system(size: 13, weight: .semibold))
+                        Text(c.categoria).fuente(13, .semibold)
                         Spacer()
                         Text("\(Int(((c.total / resumen.gastos).double * 100).rounded()))%")
-                            .font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.textoSecundario)
-                        Text(c.total.moneda(moneda)).font(.system(size: 13, weight: .bold)).frame(minWidth: 92, alignment: .trailing)
+                            .fuente(12, .semibold).foregroundStyle(Color.textoSecundario)
+                        Text(c.total.moneda(moneda)).fuente(13, .bold).frame(minWidth: 92, alignment: .trailing)
                     }
                     BarraApilada(partes: [((c.total / maximo).double, paletaCategorias[min(i, paletaCategorias.count - 1)]),
                                           (1 - (c.total / maximo).double, Color.superficieSuave)], alto: 6)

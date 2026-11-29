@@ -51,10 +51,10 @@ struct NuevaDeudaView: View {
         ScrollView {
             VStack(spacing: 13) {
                 HStack {
-                    Text(deuda == nil ? "Nueva deuda" : "Editar deuda").font(.system(size: 20, weight: .heavy))
+                    Text(deuda == nil ? "Nueva deuda" : "Editar deuda").fuente(20, .heavy)
                     Spacer()
                     Button { cerrar() } label: {
-                        Image(systemName: "xmark").font(.system(size: 15, weight: .bold))
+                        Image(systemName: "xmark").fuente(15, .bold)
                             .frame(width: 40, height: 40)
                             .background(Color.superficieSuave, in: Circle())
                     }
@@ -65,11 +65,11 @@ struct NuevaDeudaView: View {
                     HStack(spacing: 12) {
                         InicialTipo(tipo: tipo)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("Tipo de deuda").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.textoSecundario)
-                            Text(tipo?.nombre ?? "Elegir").font(.system(size: 15, weight: .bold))
+                            Text("Tipo de deuda").fuente(11, .semibold).foregroundStyle(Color.textoSecundario)
+                            Text(tipo?.nombre ?? "Elegir").fuente(15, .bold)
                         }
                         Spacer()
-                        Image(systemName: "chevron.down").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.textoSecundario)
+                        Image(systemName: "chevron.down").fuente(13, .bold).foregroundStyle(Color.textoSecundario)
                     }
                     .padding(.horizontal, 14).padding(.vertical, 9)
                     .background(Color.fondo, in: RoundedRectangle(cornerRadius: 14))
@@ -78,7 +78,7 @@ struct NuevaDeudaView: View {
                 .accessibilityHint("Abre la lista de tipos")
 
                 CampoFormulario(titulo: "Nombre de la deuda") {
-                    TextField("Ej: Celular, Computador, Tarjeta Visa", text: $nombre).font(.system(size: 15, weight: .semibold))
+                    TextField("Ej: Celular, Computador, Tarjeta Visa", text: $nombre).fuente(15, .semibold)
                 }
 
                 HStack(spacing: 10) {
@@ -96,14 +96,14 @@ struct NuevaDeudaView: View {
                         HStack(spacing: 2) {
                             TextField("0", text: $tasaTexto)
                                 .keyboardType(.decimalPad)
-                                .font(.system(size: 15, weight: .bold))
+                                .fuente(15, .bold)
                                 .fixedSize()
                                 .accessibilityLabel("Tasa de interés")
                                 .onChange(of: tasaTexto) { _, nuevo in
                                     let limpio = String(nuevo.filter { $0.isNumber || $0 == "," || $0 == "." }.prefix(6))
                                     if limpio != nuevo { tasaTexto = limpio }
                                 }
-                            Text("%").font(.system(size: 15, weight: .bold))
+                            Text("%").fuente(15, .bold)
                             Spacer(minLength: 4)
                             selectorTipoTasa
                         }
@@ -116,8 +116,8 @@ struct NuevaDeudaView: View {
 
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("Recordarme el pago").font(.system(size: 14, weight: .bold))
-                        Text("3 días antes del día \(diaPago)").font(.system(size: 12)).foregroundStyle(Color.textoSecundario)
+                        Text("Recordarme el pago").fuente(14, .bold)
+                        Text("3 días antes del día \(diaPago)").fuente(12).foregroundStyle(Color.textoSecundario)
                     }
                     Spacer()
                     Toggle("Recordarme el pago", isOn: $recordatorio).labelsHidden().tint(Color.exito)
@@ -125,7 +125,7 @@ struct NuevaDeudaView: View {
                 .padding(.horizontal, 4)
 
                 Button(action: guardar) {
-                    Text("Guardar deuda").font(.system(size: 16, weight: .heavy))
+                    Text("Guardar deuda").fuente(16, .heavy)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity, minHeight: 56)
                         .background(Color.acento.opacity(listo ? 1 : 0.4), in: RoundedRectangle(cornerRadius: 18))
@@ -135,7 +135,7 @@ struct NuevaDeudaView: View {
 
                 if let d = deuda {
                     Button("Eliminar", role: .destructive) { confirmarBorrado = true }
-                        .font(.system(size: 15, weight: .bold)).foregroundStyle(Color.gasto)
+                        .fuente(15, .bold).foregroundStyle(Color.gasto)
                         .confirmationDialog("¿Eliminar \(d.nombre)?", isPresented: $confirmarBorrado, titleVisibility: .visible) {
                             Button("Eliminar", role: .destructive) {
                                 contexto.delete(d)
@@ -164,7 +164,7 @@ struct NuevaDeudaView: View {
         HStack(spacing: 0) {
             ForEach(TipoTasa.allCases, id: \.self) { t in
                 Button { tipoTasa = t } label: {
-                    Text(t.rawValue.uppercased()).font(.system(size: 10, weight: .heavy))
+                    Text(t.rawValue.uppercased()).fuente(10, .heavy)
                         .foregroundStyle(t == tipoTasa ? Color.texto : Color.textoSecundario)
                         .padding(.horizontal, 7).padding(.vertical, 3)
                         .background(t == tipoTasa ? Color.superficie : .clear, in: RoundedRectangle(cornerRadius: 6))
@@ -187,10 +187,10 @@ struct NuevaDeudaView: View {
         let meses = saldo > 0 && cuota > 0 ? Interes.mesesRestantes(saldo: saldo.double, cuota: cuota.double, tasaMensual: r) : nil
         let m = { (x: Double) in Decimal(x).moneda(moneda) }
         return VStack(alignment: .leading, spacing: 10) {
-            Text("Así se ve esta deuda").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.acentoTexto)
+            Text("Así se ve esta deuda").fuente(13, .bold).foregroundStyle(Color.acentoTexto)
             if cuota > 0, saldo > 0, meses == nil {
                 Text("La cuota no alcanza a cubrir los intereses del mes (\(m(interes))). Revisa el valor.")
-                    .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.gasto)
+                    .fuente(13, .semibold).foregroundStyle(Color.gasto)
             } else {
                 HStack(alignment: .top, spacing: 8) {
                     dato("Interés del mes", m(interes), "\(ResumenDeudas.porcentaje(r, decimales: 2)) mensual", color: .gasto)
@@ -208,10 +208,10 @@ struct NuevaDeudaView: View {
 
     private func dato(_ titulo: String, _ valor: String, _ sub: String, color: Color = .texto) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(titulo).font(.system(size: 11)).foregroundStyle(Color.textoSecundario)
-            Text(valor).font(.system(size: 15, weight: .heavy)).foregroundStyle(color)
+            Text(titulo).fuente(11).foregroundStyle(Color.textoSecundario)
+            Text(valor).fuente(15, .heavy).foregroundStyle(color)
                 .lineLimit(1).minimumScaleFactor(0.6).contentTransition(.numericText())
-            Text(sub).font(.system(size: 11)).foregroundStyle(Color.textoSecundario).lineLimit(1).minimumScaleFactor(0.8)
+            Text(sub).fuente(11).foregroundStyle(Color.textoSecundario).lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

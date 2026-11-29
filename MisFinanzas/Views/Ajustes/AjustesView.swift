@@ -27,22 +27,22 @@ struct AjustesView: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 10) {
                     BotonCuadrado(icono: "chevron.left", etiqueta: "Volver") { volver() }
-                    Text("Ajustes").font(.system(size: 24, weight: .heavy))
+                    Text("Ajustes").fuente(24, .heavy)
                 }
 
                 // AJU-01.
                 HStack(spacing: 14) {
-                    Text(a.iniciales).font(.system(size: 20, weight: .heavy)).foregroundStyle(Color.acentoTexto)
+                    Text(a.iniciales).fuente(20, .heavy).foregroundStyle(Color.acentoTexto)
                         .frame(width: 58, height: 58).background(Color.acentoSuave, in: Circle())
                         .accessibilityHidden(true)
                     CampoFormulario(titulo: "¿Cómo quieres que te llame?") {
-                        TextField("Tu nombre", text: $a.nombre).font(.system(size: 15, weight: .bold))
+                        TextField("Tu nombre", text: $a.nombre).fuente(15, .bold)
                             .textContentType(.givenName)
                     }
                 }
                 .tarjeta(radio: 24, padding: 16)
                 Text("En el inicio verás: \(Text(nombre.isEmpty ? "Hola" : "Hola, \(nombre)").bold().foregroundStyle(Color.texto))")
-                    .font(.system(size: 12, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                    .fuente(12, .medium).foregroundStyle(Color.textoSecundario)
                     .padding(.leading, 6).padding(.top, -6)
 
                 mesFinanciero(a, periodo: p)
@@ -90,13 +90,13 @@ struct AjustesView: View {
                                 Text("Tipos de deuda")
                                 Spacer()
                                 Text("\(tipos.count)").foregroundStyle(Color.textoSecundario)
-                                Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.textoSecundario)
+                                Image(systemName: "chevron.right").fuente(13, .bold).foregroundStyle(Color.textoSecundario)
                             }
                         }
                     }
                     .buttonStyle(.plain)
                 }
-                .font(.system(size: 14, weight: .semibold))
+                .fuente(14, .semibold)
                 .padding(.horizontal, 16).padding(.vertical, 2)
                 .background(Color.superficie, in: RoundedRectangle(cornerRadius: 24))
             }
@@ -123,16 +123,16 @@ struct AjustesView: View {
         @Bindable var a = a
         return VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Tu mes financiero").font(.system(size: 16, weight: .heavy))
+                Text("Tu mes financiero").fuente(16, .heavy)
                 Text("Empieza el día en que recibes tu pago principal. Todo el balance se calcula con este periodo.")
-                    .font(.system(size: 12, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                    .fuente(12, .medium).foregroundStyle(Color.textoSecundario)
             }
             HStack {
-                Text("Inicia el día").font(.system(size: 14, weight: .semibold))
+                Text("Inicia el día").fuente(14, .semibold)
                 Spacer()
                 HStack(spacing: 4) {
                     botonDia("−", "Día anterior") { a.diaInicio = PeriodoFinanciero.moverDia(a.diaInicio, -1) }
-                    Text("\(a.diaInicio)").font(.system(size: 22, weight: .heavy)).foregroundStyle(Color.acentoTexto)
+                    Text("\(a.diaInicio)").fuente(22, .heavy).foregroundStyle(Color.acentoTexto)
                         .frame(minWidth: 44).contentTransition(.numericText())
                         .accessibilityLabel("Día de inicio \(a.diaInicio)")
                     botonDia("+", "Día siguiente") { a.diaInicio = PeriodoFinanciero.moverDia(a.diaInicio, 1) }
@@ -142,17 +142,17 @@ struct AjustesView: View {
             .background(Color.fondo, in: RoundedRectangle(cornerRadius: 16))
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Periodo actual").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.acentoTexto)
-                Text(Fechas.rango(p, conAno: true, calendar: cal)).font(.system(size: 17, weight: .heavy))
+                Text("Periodo actual").fuente(12, .semibold).foregroundStyle(Color.acentoTexto)
+                Text(Fechas.rango(p, conAno: true, calendar: cal)).fuente(17, .heavy)
                 Text(PeriodoFinanciero.textoProximo(de: p, hoy: .now, calendar: cal))
-                    .font(.system(size: 12, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                    .fuente(12, .medium).foregroundStyle(Color.textoSecundario)
             }
             .padding(.horizontal, 14).padding(.vertical, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.acentoSuave, in: RoundedRectangle(cornerRadius: 16))
 
             Toggle(isOn: $a.habilAnterior.animation()) {
-                Text("Si cae en fin de semana o festivo, empezar el día hábil anterior").font(.system(size: 13, weight: .semibold))
+                Text("Si cae en fin de semana o festivo, empezar el día hábil anterior").fuente(13, .semibold)
             }
             .tint(Color.exito)
         }
@@ -161,7 +161,7 @@ struct AjustesView: View {
 
     private func botonDia(_ t: String, _ etiqueta: String, accion: @escaping () -> Void) -> some View {
         Button { withAnimation(.snappy) { accion() } } label: {
-            Text(t).font(.system(size: 20, weight: .bold))
+            Text(t).fuente(20, .bold)
                 .frame(width: 40, height: 40)
                 .background(Color.superficie, in: RoundedRectangle(cornerRadius: 12))
         }
@@ -225,7 +225,7 @@ struct TiposDeudaView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 10) {
                 BotonCuadrado(icono: "chevron.left", etiqueta: "Volver") { volver() }
-                Text("Tipos de deuda").font(.system(size: 24, weight: .heavy))
+                Text("Tipos de deuda").fuente(24, .heavy)
             }
             .padding(.horizontal, 20)
             List {
@@ -234,9 +234,9 @@ struct TiposDeudaView: View {
                         HStack(spacing: 12) {
                             InicialTipo(tipo: t)
                             VStack(alignment: .leading, spacing: 0) {
-                                Text(t.nombre).font(.system(size: 15, weight: .semibold))
+                                Text(t.nombre).fuente(15, .semibold)
                                 Text(t.deudas.isEmpty ? "Sin deudas aún" : t.deudas.count == 1 ? "1 deuda" : "\(t.deudas.count) deudas")
-                                    .font(.system(size: 12)).foregroundStyle(Color.textoSecundario)
+                                    .fuente(12).foregroundStyle(Color.textoSecundario)
                             }
                         }
                         .listRowBackground(Color.superficie)

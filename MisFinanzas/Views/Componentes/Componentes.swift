@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 extension View {
     /// Tarjeta de DISENO §2: fondo `superficie`, radio 20.
@@ -8,10 +9,52 @@ extension View {
 }
 
 /// Botón presionado: escala 0,96 (DISENO §4).
+/// Tamaño del diseño que crece con Dynamic Type (UX-06).
+private struct Fuente: ViewModifier {
+    @ScaledMetric private var tamano: CGFloat
+    let peso: Font.Weight
+
+    init(_ tamano: CGFloat, _ peso: Font.Weight) {
+        _tamano = ScaledMetric(wrappedValue: tamano, relativeTo: .body)
+        self.peso = peso
+    }
+
+    func body(content: Content) -> some View { content.font(.system(size: tamano, weight: peso)) }
+}
+
+/// Entrada en cascada: sube 14 pt y aparece; con Reducir movimiento solo aparece (UX-02, UX-03).
+private struct Entrada: ViewModifier {
+    let orden: Int
+    @Environment(\.accessibilityReduceMotion) private var sinMovimiento
+    @State private var visible = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(visible ? 1 : 0)
+            .offset(y: visible || sinMovimiento ? 0 : 14)
+            .onAppear {
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.85).delay(Double(orden) * 0.06)) { visible = true }
+            }
+    }
+}
+
+extension Animation {
+    /// Con Reducir movimiento no hay desplazamientos ni rebotes: el cambio es inmediato (UX-03).
+    static func movimiento(_ a: Animation) -> Animation? { UIAccessibility.isReduceMotionEnabled ? nil : a }
+}
+
+extension View {
+    func fuente(_ tamano: CGFloat, _ peso: Font.Weight = .regular) -> some View { modifier(Fuente(tamano, peso)) }
+    func entrada(_ orden: Int) -> some View { modifier(Entrada(orden: orden)) }
+}
+
 struct EstiloPresion: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var sinMovimiento
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .scaleEffect(configuration.isPressed && !sinMovimiento ? 0.96 : 1)
+            .opacity(configuration.isPressed && sinMovimiento ? 0.7 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
     }
 }
@@ -29,10 +72,10 @@ struct Segmentado<T: Hashable>: View {
                 let o = opciones[i]
                 let activa = o.valor == seleccion
                 Button {
-                    withAnimation(.easeInOut(duration: 0.3)) { seleccion = o.valor }
+                    withAnimation(.movimiento(.easeInOut(duration: 0.3))) { seleccion = o.valor }
                 } label: {
                     Text(o.titulo)
-                        .font(.system(size: 14, weight: .bold))
+                        .fuente(14, .bold)
                         .foregroundStyle(activa ? colorActivo(o.valor) : Color.textoSecundario)
                         .frame(maxWidth: .infinity, minHeight: 38)
                         .background {
@@ -63,7 +106,7 @@ struct Chip: View {
     var body: some View {
         Button(action: accion) {
             Text(titulo)
-                .font(.system(size: 14, weight: .bold))
+                .fuente(14, .bold)
                 .foregroundStyle(activo ? .white : Color.textoSecundario)
                 .padding(.horizontal, 16)
                 .frame(minHeight: 38)
@@ -81,7 +124,7 @@ struct CampoFormulario<Contenido: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(titulo).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.textoSecundario)
+            Text(titulo).fuente(11, .semibold).foregroundStyle(Color.textoSecundario)
             contenido
         }
         .padding(.horizontal, 14).padding(.vertical, 9)
@@ -139,18 +182,24 @@ struct SelectorDia: View {
 struct BarraApilada: View {
     let partes: [(fraccion: Double, color: Color)]
     var alto: CGFloat = 10
+    @Environment(\.accessibilityReduceMotion) private var sinMovimiento
+    /// Se llena en 1 s al aparecer (UX-02).
+    @State private var lleno = false
 
     var body: some View {
         GeometryReader { g in
             let hueco = CGFloat(max(partes.count - 1, 0)) * 2
             HStack(spacing: 2) {
                 ForEach(partes.indices, id: \.self) { i in
-                    partes[i].color.frame(width: max(0, (g.size.width - hueco) * partes[i].fraccion))
+                    partes[i].color.frame(width: max(0, (g.size.width - hueco) * partes[i].fraccion * (lleno ? 1 : 0)))
                 }
             }
         }
         .frame(height: alto)
         .clipShape(Capsule())
+        .onAppear {
+            withAnimation(sinMovimiento ? nil : .timingCurve(0.2, 0.8, 0.2, 1, duration: 1)) { lleno = true }
+        }
     }
 }
 

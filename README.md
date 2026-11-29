@@ -39,17 +39,25 @@ Proyecto de portafolio construido con **Swift**, **SwiftUI** y arquitectura **MV
 ### ⚙️ Ajustes
 - Nombre con el que la app te saluda.
 - **Mes financiero:** día de inicio (1–28) y opción de usar el día hábil anterior si cae en fin de semana o festivo.
-- Face ID, apariencia (claro / oscuro / automático), moneda, notificaciones y tipos de deuda.
+- Face ID, apariencia (claro / oscuro / automático), moneda base, notificaciones y tipos de deuda.
 
-### 🔒 Seguridad
+### 💱 Multimoneda
+- Moneda base elegible (COP, USD, EUR, MXN o GBP); todo el formato la usa.
+- Un movimiento se puede registrar en otra moneda: se convierte a la base **al guardar** y se guardan el monto original, la moneda y la tasa usada, así los totales no cambian cuando cambian las tasas.
+- Tasas de [ExchangeRate-API](https://www.exchangerate-api.com) (`open.er-api.com`, sin API key), con caché en el dispositivo para usarlas sin conexión.
+
+### 🔒 Seguridad y privacidad
 - Bloqueo con Face ID / Touch ID (LocalAuthentication).
 - Datos guardados solo en el dispositivo con SwiftData.
+- La única llamada de red es la consulta de tasas de cambio, y solo envía el código de la moneda base. Ningún dato tuyo sale del teléfono.
 
 ## 🧮 Cálculos clave
 
 ```swift
-// Tasa efectiva anual → tasa mensual (si el usuario ingresa MV, se usa directa)
+// Tasa efectiva anual → tasa mensual
 let tasaMensual = pow(1 + tasaEA, 1.0 / 12.0) - 1
+// MV (mes vencido) ya es una tasa mensual: se usa directa
+let tasaMensual = tasaMV
 
 // Interés del mes y abono a capital
 let interesDelMes = saldo * tasaMensual
@@ -61,7 +69,9 @@ let meses = ceil(-log(1 - tasaMensual * saldo / cuota) / log(1 + tasaMensual))
 
 **Plan de pago:** cada mes se causan intereses en todas las deudas, se pagan las cuotas mínimas y el dinero restante (abono extra + cuotas liberadas de deudas ya terminadas) se aplica a la deuda prioritaria según la estrategia.
 
-**Mes financiero:** un movimiento con fecha `f` pertenece al periodo que inicia en el último día `diaInicio` ≤ `f`.
+**Mes financiero:** un movimiento con fecha `f` pertenece al periodo que inicia en el último día `diaInicio` ≤ `f` y termina el día anterior al siguiente inicio. Con la opción de día hábil anterior, si el inicio cae en sábado, domingo o **festivo de Colombia** (fijos, trasladados al lunes por la Ley Emiliani y los que dependen de la Pascua), el periodo empieza el día hábil anterior. Ejemplo: el 20 de diciembre de 2026 es domingo, así que el periodo empieza el viernes 18.
+
+**Préstamo sin intereses:** con tasa 0, los meses restantes son `ceil(saldo / cuota)`.
 
 > ⚠️ Los cálculos son aproximados y con fines informativos; no reemplazan el extracto oficial de cada entidad.
 
@@ -73,17 +83,17 @@ let meses = ceil(-log(1 - tasaMensual * saldo / cuota) / log(1 + tasaMensual))
 | UI | SwiftUI |
 | Arquitectura | MVVM |
 | Persistencia | SwiftData |
-| Red | URLSession + async/await |
+| Red | URLSession + async/await (solo tasas de cambio) |
 | Gráficas | Swift Charts |
 | Notificaciones | UserNotifications (locales) |
 | Seguridad | LocalAuthentication (Face ID) |
-| Pruebas | XCTest |
+| Pruebas | XCTest y XCUITest |
 
 ## 🏗️ Arquitectura
 
 ```
 MisFinanzas/
-├── App/                   # Punto de entrada, bloqueo con Face ID
+├── App/                   # Punto de entrada, pestañas, bloqueo con Face ID
 ├── Models/                # Movimiento, Fijo, Deuda, TipoDeuda, Ajustes (SwiftData)
 ├── ViewModels/            # Lógica de presentación por módulo
 ├── Views/
@@ -93,18 +103,21 @@ MisFinanzas/
 │   ├── Deudas/            # Lista, detalle, nueva deuda, plan de pago
 │   ├── Ajustes/
 │   └── Componentes/       # Tarjetas, selector segmentado, hoja inferior, teclado
-├── Services/              # Notificaciones, Face ID, tasas de cambio
+├── Services/              # Notificaciones locales, tasas de cambio
 ├── Calculators/           # Intereses, proyecciones, plan de pago, periodos (lógica pura)
 └── Utilities/             # Formato de moneda COP, fechas, extensiones
 MisFinanzasTests/          # Pruebas unitarias
+MisFinanzasUITests/        # Recorridos de UI que generan capturas
 docs/
 ├── DISENO.md              # Guía de diseño (colores, tipografía, pantallas, animaciones)
+├── REQUISITOS.md          # Requisitos numerados con criterio de aceptación
+├── PLAN.md                # Plan por fases con notas de decisiones
 └── disenos/               # Fuente HTML de cada pantalla (claro y oscuro)
 ```
 
 ## 🚀 Cómo ejecutar
 
-**Requisitos:** Xcode 16 o superior, iOS 17 o superior.
+**Requisitos:** Xcode 27 o superior (el proyecto usa su formato), iOS 17 o superior, Swift 6.
 
 ```bash
 git clone https://github.com/[TU-USUARIO]/MisFinanzas.git
@@ -112,9 +125,14 @@ cd MisFinanzas
 open MisFinanzas.xcodeproj
 ```
 
+Para ver la app con datos de ejemplo (solo en Debug, en memoria), activa el argumento de arranque `-ejemplo` en *Product → Scheme → Edit Scheme → Run → Arguments*.
+
 ## 🧪 Pruebas
 
-Ejecuta con **⌘U**. Cubren: conversión EA → mensual, intereses y meses restantes, plan avalancha / bola de nieve con abono extra, cálculo de periodos financieros y totales de fijos.
+Ejecuta con **⌘U**.
+
+- **Unitarias:** conversión EA / MV → mensual, intereses y meses restantes, plan avalancha / bola de nieve con abono extra (comparado con el JS de los diseños), periodos financieros y festivos de Colombia, fijos y recordatorios, próximos pagos, formato de moneda y tasas de cambio con un `URLProtocol` falso (caché y sin conexión).
+- **UI:** recorren cada pantalla con los datos de ejemplo y guardan capturas en el `.xcresult`. La prueba en dólares consulta la API real, así que necesita conexión.
 
 ## 🗺️ Próximas mejoras
 

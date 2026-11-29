@@ -24,13 +24,13 @@ struct SelectorTipoDeudaView: View {
 
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Tipo de deuda").font(.system(size: 19, weight: .heavy))
+                Text("Tipo de deuda").fuente(19, .heavy)
                 Spacer()
-                Button("Listo") { cerrar() }.font(.system(size: 15, weight: .bold)).foregroundStyle(Color.acentoTexto)
+                Button("Listo") { cerrar() }.fuente(15, .bold).foregroundStyle(Color.acentoTexto)
             }
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass").foregroundStyle(Color.textoSecundario)
-                TextField("Buscar o crear un tipo", text: $busqueda).font(.system(size: 15, weight: .medium))
+                TextField("Buscar o crear un tipo", text: $busqueda).fuente(15, .medium)
                     .accessibilityLabel("Buscar o crear tipo")
             }
             .padding(.horizontal, 14).frame(minHeight: 46)
@@ -41,10 +41,10 @@ struct SelectorTipoDeudaView: View {
                     if !q.isEmpty && !tipos.contains(where: { ResumenDeudas.normalizar($0.nombre) == q }) {
                         Button(action: crear) {
                             HStack(spacing: 12) {
-                                Image(systemName: "plus").font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+                                Image(systemName: "plus").fuente(15, .bold).foregroundStyle(.white)
                                     .frame(width: 34, height: 34).background(Color.acento, in: RoundedRectangle(cornerRadius: 11))
                                 Text("Crear tipo “\(busqueda.trimmingCharacters(in: .whitespaces))”")
-                                    .font(.system(size: 15, weight: .bold)).foregroundStyle(Color.acentoTexto)
+                                    .fuente(15, .bold).foregroundStyle(Color.acentoTexto)
                                 Spacer()
                             }
                             .padding(.horizontal, 12).padding(.vertical, 10)
@@ -53,7 +53,7 @@ struct SelectorTipoDeudaView: View {
                         .buttonStyle(EstiloPresion())
                     }
                     ForEach(secciones.filter { !$0.1.isEmpty }, id: \.0) { s in
-                        Text(s.0).font(.system(size: 12, weight: .bold)).foregroundStyle(Color.textoSecundario)
+                        Text(s.0).fuente(12, .bold).foregroundStyle(Color.textoSecundario)
                             .padding(.horizontal, 4).padding(.top, 8).padding(.bottom, 2)
                         ForEach(s.1) { fila($0) }
                     }
@@ -78,12 +78,12 @@ struct SelectorTipoDeudaView: View {
             HStack(spacing: 12) {
                 InicialTipo(tipo: t)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(t.nombre).font(.system(size: 15, weight: .semibold))
+                    Text(t.nombre).fuente(15, .semibold)
                     Text(n == 0 ? "Sin deudas aún" : n == 1 ? "1 deuda" : "\(n) deudas")
-                        .font(.system(size: 12)).foregroundStyle(Color.textoSecundario)
+                        .fuente(12).foregroundStyle(Color.textoSecundario)
                 }
                 Spacer()
-                if sel { Image(systemName: "checkmark").font(.system(size: 15, weight: .heavy)).foregroundStyle(Color.acentoTexto) }
+                if sel { Image(systemName: "checkmark").fuente(15, .heavy).foregroundStyle(Color.acentoTexto) }
             }
             .padding(.horizontal, 12).padding(.vertical, 8)
             .background(sel ? Color.acentoSuave : .clear, in: RoundedRectangle(cornerRadius: 14))
@@ -109,7 +109,7 @@ struct InicialTipo: View {
 
     var body: some View {
         Text(tipo?.nombre.prefix(1).uppercased() ?? "?")
-            .font(.system(size: 14, weight: .heavy)).foregroundStyle(.white)
+            .fuente(14, .heavy).foregroundStyle(.white)
             .frame(width: 34, height: 34)
             .background(Color(hex: tipo?.colorHex ?? "64748B"), in: RoundedRectangle(cornerRadius: 11))
             .accessibilityHidden(true)

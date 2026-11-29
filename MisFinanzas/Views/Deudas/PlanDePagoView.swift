@@ -23,15 +23,15 @@ struct PlanDePagoView: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 10) {
                     BotonCuadrado(icono: "chevron.left", etiqueta: "Volver") { volver() }
-                    Text("Plan de pago").font(.system(size: 24, weight: .heavy))
+                    Text("Plan de pago").fuente(24, .heavy)
                 }
                 Segmentado(opciones: [(.avalancha, "Avalancha"), (.bolaDeNieve, "Bola de nieve")], seleccion: $estrategia)
 
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text("Abono extra mensual").font(.system(size: 14, weight: .bold))
+                        Text("Abono extra mensual").fuente(14, .bold)
                         Spacer()
-                        Text(m(extra)).font(.system(size: 17, weight: .heavy)).foregroundStyle(Color.acentoTexto)
+                        Text(m(extra)).fuente(17, .heavy).foregroundStyle(Color.acentoTexto)
                             .contentTransition(.numericText())
                     }
                     Slider(value: $extra.animation(.snappy), in: 0...500_000, step: 50_000)
@@ -43,12 +43,12 @@ struct PlanDePagoView: View {
                         Spacer()
                         Text(m(500_000))
                     }
-                    .font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.textoSecundario)
+                    .fuente(11, .semibold).foregroundStyle(Color.textoSecundario)
                 }
                 .tarjeta(padding: 16)
 
                 if activas.isEmpty {
-                    Text("No tienes deudas pendientes. 🎉").font(.system(size: 15, weight: .semibold))
+                    Text("No tienes deudas pendientes. 🎉").fuente(15, .semibold)
                         .frame(maxWidth: .infinity).padding(.top, 24)
                 } else {
                     resultado(res, otra: otra, sinExtra: sinExtra)
@@ -68,12 +68,12 @@ struct PlanDePagoView: View {
         let nombreOtra = estrategia == .avalancha ? "Bola de nieve" : "Avalancha"
         return VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Libre de deudas en").font(.system(size: 13, weight: .medium))
-                Text(tope ? "Más de 20 años" : "\(res.meses) meses").font(.system(size: 32, weight: .heavy))
+                Text("Libre de deudas en").fuente(13, .medium)
+                Text(tope ? "Más de 20 años" : "\(res.meses) meses").fuente(32, .heavy)
                     .contentTransition(.numericText())
                 Text(tope ? "Con estas cuotas no terminas de pagar. Sube el abono o las cuotas."
                           : "Terminas en \(ResumenDeudas.mes(res.meses, desde: .now))")
-                    .font(.system(size: 14, weight: .semibold))
+                    .fuente(14, .semibold)
             }
             HStack(spacing: 10) {
                 mini("Intereses totales", m(res.intereses))
@@ -94,8 +94,8 @@ struct PlanDePagoView: View {
 
     private func mini(_ titulo: String, _ valor: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(titulo).font(.system(size: 12, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8)
-            Text(valor).font(.system(size: 15, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7).contentTransition(.numericText())
+            Text(titulo).fuente(12, .medium).lineLimit(1).minimumScaleFactor(0.8)
+            Text(valor).fuente(15, .bold).lineLimit(1).minimumScaleFactor(0.7).contentTransition(.numericText())
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -105,7 +105,7 @@ struct PlanDePagoView: View {
     private func ordenDePago(_ res: PlanDePago.Resultado, activas: [Deuda]) -> some View {
         let orden = PlanDePago.prioridad(activas.map(\.paraPlan), estrategia)
         return VStack(alignment: .leading, spacing: 8) {
-            Text("Orden de pago").font(.system(size: 17, weight: .bold))
+            Text("Orden de pago").fuente(17, .bold)
             VStack(spacing: 0) {
                 ForEach(Array(orden.enumerated()), id: \.element) { n, i in
                     let d = activas[i]
@@ -113,22 +113,22 @@ struct PlanDePagoView: View {
                     let ultima = n == orden.count - 1
                     HStack(alignment: .top, spacing: 14) {
                         VStack(spacing: 4) {
-                            Text("\(n + 1)").font(.system(size: 13, weight: .heavy)).foregroundStyle(Color.acentoTexto)
+                            Text("\(n + 1)").fuente(13, .heavy).foregroundStyle(Color.acentoTexto)
                                 .frame(width: 28, height: 28).background(Color.acentoSuave, in: Circle())
                             Rectangle().fill(ultima ? .clear : Color.acentoSuave).frame(width: 2)
                         }
                         .padding(.top, 12)
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(d.nombre).font(.system(size: 14, weight: .bold))
+                                Text(d.nombre).fuente(14, .bold)
                                 Text("\(m(d.cuota.double)) de cuota · \(ResumenDeudas.porcentaje(d.tasa)) \(d.tipoTasa.rawValue.uppercased())")
-                                    .font(.system(size: 12)).foregroundStyle(Color.textoSecundario)
+                                    .fuente(12).foregroundStyle(Color.textoSecundario)
                             }
                             .lineLimit(1)
                             Spacer()
                             VStack(alignment: .trailing, spacing: 2) {
-                                Text("Pagada en").font(.system(size: 12)).foregroundStyle(Color.textoSecundario)
-                                Text(fin > 0 ? ResumenDeudas.mes(fin, desde: .now) : "—").font(.system(size: 14, weight: .heavy))
+                                Text("Pagada en").fuente(12).foregroundStyle(Color.textoSecundario)
+                                Text(fin > 0 ? ResumenDeudas.mes(fin, desde: .now) : "—").fuente(14, .heavy)
                                     .foregroundStyle(Color.ingreso).contentTransition(.numericText())
                             }
                         }
@@ -140,9 +140,9 @@ struct PlanDePagoView: View {
             }
             .padding(.horizontal, 16).padding(.vertical, 6)
             .background(Color.superficie, in: RoundedRectangle(cornerRadius: 22))
-            .animation(.spring(response: 0.45, dampingFraction: 0.8), value: estrategia)
+            .animation(.movimiento(.spring(response: 0.45, dampingFraction: 0.8)), value: estrategia)
             Text("Cálculo aproximado con tus cuotas actuales. Cuando terminas una deuda, su cuota pasa a la siguiente.")
-                .font(.system(size: 11)).foregroundStyle(Color.textoSecundario).padding(.horizontal, 4)
+                .fuente(11).foregroundStyle(Color.textoSecundario).padding(.horizontal, 4)
         }
     }
 }

@@ -21,18 +21,18 @@ struct DeudasView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack {
-                        Text("Deudas").font(.system(size: 26, weight: .heavy))
+                        Text("Deudas").fuente(26, .heavy)
                         Spacer()
                         BotonCuadrado(icono: "plus", etiqueta: "Agregar deuda") { nueva = true }
                     }
                     if deudas.isEmpty {
                         Text("Sin deudas registradas. Toca + para agregar la primera y ver cuántos intereses pagas.")
-                            .font(.system(size: 14, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                            .fuente(14, .medium).foregroundStyle(Color.textoSecundario)
                             .frame(maxWidth: .infinity).padding(.top, 40).multilineTextAlignment(.center)
                     } else {
-                        resumen
-                        selector
-                        lista
+                        resumen.entrada(1)
+                        selector.entrada(2)
+                        lista.entrada(3)
                     }
                 }
                 .foregroundStyle(Color.texto)
@@ -61,8 +61,8 @@ struct DeudasView: View {
         let suma = { (f: (Deuda) -> Decimal) in activas.reduce(Decimal(0)) { $0 + f($1) } }
         return VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Intereses que pagas este mes").font(.system(size: 13, weight: .medium)).foregroundStyle(Color(hex: "CBD5E1"))
-                Text(suma(\.interesDelMes).moneda(moneda)).font(.system(size: 34, weight: .heavy)).foregroundStyle(Color(hex: "FDBA74"))
+                Text("Intereses que pagas este mes").fuente(13, .medium).foregroundStyle(Color(hex: "CBD5E1"))
+                Text(suma(\.interesDelMes).moneda(moneda)).fuente(34, .heavy).foregroundStyle(Color(hex: "FDBA74"))
                     .lineLimit(1).minimumScaleFactor(0.6).contentTransition(.numericText())
             }
             HStack {
@@ -80,8 +80,8 @@ struct DeudasView: View {
 
     private func datoOscuro(_ titulo: String, _ valor: Decimal) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(titulo).font(.system(size: 12)).foregroundStyle(Color(hex: "CBD5E1"))
-            Text(valor.moneda(moneda)).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(titulo).fuente(12).foregroundStyle(Color(hex: "CBD5E1"))
+            Text(valor.moneda(moneda)).fuente(16, .bold).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -93,10 +93,10 @@ struct DeudasView: View {
             HStack(alignment: .top, spacing: 10) {
                 Text(estrategia == .avalancha ? "Primero la de mayor tasa: es la que más intereses te cobra."
                                               : "Primero la de menor saldo: la terminas rápido y ganas impulso.")
-                    .font(.system(size: 12, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                    .fuente(12, .medium).foregroundStyle(Color.textoSecundario)
                 Spacer()
                 Button("Ver plan →") { ruta.append(RutaDeuda.plan) }
-                    .font(.system(size: 12, weight: .bold)).foregroundStyle(Color.acentoTexto)
+                    .fuente(12, .bold).foregroundStyle(Color.acentoTexto)
             }
             .padding(.horizontal, 4)
         }
@@ -111,7 +111,7 @@ struct DeudasView: View {
             }
             ForEach(pagadas) { tarjeta($0, primera: false) }
         }
-        .animation(.spring(response: 0.45, dampingFraction: 0.8), value: estrategia)
+        .animation(.movimiento(.spring(response: 0.45, dampingFraction: 0.8)), value: estrategia)
     }
 
     /// DEU-03.
@@ -121,18 +121,18 @@ struct DeudasView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(d.nombre).font(.system(size: 15, weight: .bold))
-                        Text(d.tipo?.nombre ?? "Sin tipo").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.textoSecundario)
+                        Text(d.nombre).fuente(15, .bold)
+                        Text(d.tipo?.nombre ?? "Sin tipo").fuente(11, .semibold).foregroundStyle(Color.textoSecundario)
                     }
                     .lineLimit(1)
                     if primera {
-                        Text("PAGA PRIMERO").font(.system(size: 10, weight: .heavy)).foregroundStyle(Color.acentoTexto)
+                        Text("PAGA PRIMERO").fuente(10, .heavy).foregroundStyle(Color.acentoTexto)
                             .padding(.horizontal, 7).padding(.vertical, 3)
                             .background(Color.acentoSuave, in: Capsule())
                             .fixedSize()
                     }
                     Spacer()
-                    Text(d.saldo.moneda(moneda)).font(.system(size: 15, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(d.saldo.moneda(moneda)).fuente(15, .heavy).lineLimit(1).minimumScaleFactor(0.7)
                 }
                 if d.saldo > 0 {
                     HStack(alignment: .top, spacing: 8) {
@@ -143,7 +143,7 @@ struct DeudasView: View {
                              color: meses == nil ? .gasto : .texto)
                     }
                 } else {
-                    Text("¡Pagada!").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.ingreso)
+                    Text("¡Pagada!").fuente(13, .bold).foregroundStyle(Color.ingreso)
                 }
             }
             .padding(.horizontal, 16).padding(.vertical, 14)
@@ -155,9 +155,9 @@ struct DeudasView: View {
 
     private func dato(_ titulo: String, _ valor: String, _ sub: String, color: Color = .texto) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(titulo).font(.system(size: 11)).foregroundStyle(Color.textoSecundario)
-            Text(valor).font(.system(size: 13, weight: .bold)).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.7)
-            if !sub.isEmpty { Text(sub).font(.system(size: 11)).foregroundStyle(Color.textoSecundario).lineLimit(1).minimumScaleFactor(0.8) }
+            Text(titulo).fuente(11).foregroundStyle(Color.textoSecundario)
+            Text(valor).fuente(13, .bold).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.7)
+            if !sub.isEmpty { Text(sub).fuente(11).foregroundStyle(Color.textoSecundario).lineLimit(1).minimumScaleFactor(0.8) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -171,7 +171,7 @@ struct BotonCuadrado: View {
 
     var body: some View {
         Button(action: accion) {
-            Image(systemName: icono).font(.system(size: 18, weight: .bold))
+            Image(systemName: icono).fuente(18, .bold)
                 .frame(width: 44, height: 44)
                 .background(Color.superficie, in: RoundedRectangle(cornerRadius: 14))
         }

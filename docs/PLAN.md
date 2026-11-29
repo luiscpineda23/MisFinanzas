@@ -72,8 +72,10 @@ Notas: Face ID solo se activa si el iPhone puede autenticar (biometría o códig
 Notas: monedas COP, USD, EUR, MXN y GBP. La caché (Caches/tasas.json) se usa sin consultar si tiene menos de 12 h; sin conexión se usa la que haya, de la misma base. Sin tasas, la hoja vuelve a la moneda base con un aviso. Cambiar la moneda base no convierte lo ya guardado (se avisa). El teclado solo admite enteros, también en USD/EUR.
 
 ## Fase 9 — Pulido y documentación
-- [ ] Animaciones y Reducir movimiento (UX-02, UX-03)
-- [ ] Accesibilidad: etiquetas, Dynamic Type (UX-04 a UX-06)
-- [ ] Capturas en `docs/screenshots/` (`inicio`, `fijos`, `deudas`, `plan`)
+- [x] Animaciones y Reducir movimiento (UX-02, UX-03)
+- [x] Accesibilidad: etiquetas, Dynamic Type (UX-04 a UX-06)
+- [x] Capturas en `docs/screenshots/` (`inicio`, `fijos`, `deudas`, `plan`)
 - [ ] README: requisitos de Xcode, iOS y Swift; MV como tasa mensual; regla del día hábil anterior; red solo para tasas; marcadores `[TU-USUARIO]` y `[ENLACE A TU PERFIL]`
-- [ ] Diseños: enlaces `*Oscuro.dc.html` rotos en `docs/disenos/oscuro/`
+- [x] Diseños: enlaces `*Oscuro.dc.html` rotos en `docs/disenos/oscuro/`
+
+Notas: los textos usan `.fuente(tamaño, peso)` (`@ScaledMetric`), que respeta Dynamic Type hasta XXXL; los tamaños de accesibilidad se limitan a XXXL. Con Reducir movimiento: entrada solo con fundido, sin escala al presionar, y el segmentado, el ✓ y el reordenamiento cambian sin animar. README: falta reemplazar los marcadores de usuario de GitHub y del perfil de Workana.

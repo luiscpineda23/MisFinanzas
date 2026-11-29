@@ -24,12 +24,12 @@ struct MovimientosView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Text("Movimientos").font(.system(size: 26, weight: .heavy))
+                    Text("Movimientos").fuente(26, .heavy)
                     Spacer()
                     Button { selectorAbierto = true } label: {
                         HStack(spacing: 6) {
-                            Text(titulo).font(.system(size: 14, weight: .bold))
-                            Image(systemName: "chevron.down").font(.system(size: 12, weight: .bold))
+                            Text(titulo).fuente(14, .bold)
+                            Image(systemName: "chevron.down").fuente(12, .bold)
                         }
                         .padding(.horizontal, 12)
                         .frame(minHeight: 38)
@@ -75,7 +75,7 @@ struct MovimientosView: View {
 
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").foregroundStyle(Color.textoSecundario)
-            TextField("Buscar movimiento", text: $busqueda).font(.system(size: 15, weight: .medium))
+            TextField("Buscar movimiento", text: $busqueda).fuente(15, .medium)
         }
         .padding(.horizontal, 14)
         .frame(minHeight: 46)
@@ -91,14 +91,14 @@ struct MovimientosView: View {
 
         if lista.isEmpty {
             Text(todos.isEmpty ? "Aún no hay movimientos en este periodo. Toca + para agregar uno." : "Ningún movimiento coincide.")
-                .font(.system(size: 14, weight: .medium))
+                .fuente(14, .medium)
                 .foregroundStyle(Color.textoSecundario)
                 .frame(maxWidth: .infinity)
                 .padding(.top, 24)
         }
         ForEach(ResumenMovimientos.agrupar(lista, calendar: cal), id: \.titulo) { g in
             VStack(alignment: .leading, spacing: 6) {
-                Text(g.titulo).font(.system(size: 13, weight: .bold)).foregroundStyle(Color.textoSecundario).padding(.leading, 4)
+                Text(g.titulo).fuente(13, .bold).foregroundStyle(Color.textoSecundario).padding(.leading, 4)
                 VStack(spacing: 0) {
                     ForEach(g.items) { m in
                         FilaMovimiento(m: m, moneda: moneda)
@@ -126,9 +126,9 @@ private struct GastosPorCategoria: View {
                 + (otros > 0 ? [("Otros", otros, Color(hex: "CBD5E1"))] : [])
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Gastos por categoría").font(.system(size: 14, weight: .bold))
+                    Text("Gastos por categoría").fuente(14, .bold)
                     Spacer()
-                    Text(total.moneda(moneda)).font(.system(size: 13, weight: .bold))
+                    Text(total.moneda(moneda)).fuente(13, .bold)
                 }
                 BarraApilada(partes: partes.map { (($0.1 / total).double, $0.2) })
                 HStack {
@@ -137,7 +137,7 @@ private struct GastosPorCategoria: View {
                         Text("\(Text("●").foregroundStyle(partes[i].2)) \(partes[i].0) \(Int(((partes[i].1 / total).double * 100).rounded()))%")
                     }
                 }
-                .font(.system(size: 11, weight: .semibold))
+                .fuente(11, .semibold)
                 .foregroundStyle(Color.textoSecundario)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)

@@ -34,8 +34,8 @@ struct DetalleDeudaView: View {
                 HStack(spacing: 10) {
                     BotonCuadrado(icono: "chevron.left", etiqueta: "Volver") { volver() }
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(d.nombre).font(.system(size: 21, weight: .heavy))
-                        Text(d.tipo?.nombre ?? "Sin tipo").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.textoSecundario)
+                        Text(d.nombre).fuente(21, .heavy)
+                        Text(d.tipo?.nombre ?? "Sin tipo").fuente(12, .semibold).foregroundStyle(Color.textoSecundario)
                     }
                     .lineLimit(1)
                     Spacer()
@@ -80,7 +80,7 @@ struct DetalleDeudaView: View {
                         Text("El saldo baja de \(d.saldo.moneda(moneda)) a \(nuevo.moneda(moneda)).")
                     }
                 }
-                .font(.system(size: 15, weight: .heavy))
+                .fuente(15, .heavy)
                 .buttonStyle(EstiloPresion())
             }
             .foregroundStyle(Color.texto)
@@ -95,8 +95,8 @@ struct DetalleDeudaView: View {
         let d = deuda
         let pagado = d.montoInicial > 0 ? max(0, 1 - (d.saldo / d.montoInicial).double) : 0
         return VStack(alignment: .leading, spacing: 10) {
-            Text("Saldo actual").font(.system(size: 13, weight: .medium)).foregroundStyle(Color.textoSecundario)
-            Text(d.saldo.moneda(moneda)).font(.system(size: 32, weight: .heavy)).padding(.top, -6)
+            Text("Saldo actual").fuente(13, .medium).foregroundStyle(Color.textoSecundario)
+            Text(d.saldo.moneda(moneda)).fuente(32, .heavy).padding(.top, -6)
                 .lineLimit(1).minimumScaleFactor(0.6).contentTransition(.numericText())
             BarraApilada(partes: [(pagado, Color.exito), (1 - pagado, Color.superficieSuave)])
             HStack {
@@ -104,16 +104,16 @@ struct DetalleDeudaView: View {
                 Spacer()
                 Text("de \(d.montoInicial.moneda(moneda))").foregroundStyle(Color.textoSecundario)
             }
-            .font(.system(size: 12, weight: .semibold))
+            .fuente(12, .semibold)
         }
         .tarjeta(radio: 24, padding: 18)
     }
 
     private func celda(_ titulo: String, _ valor: String, _ sub: String, colorSub: Color = .textoSecundario) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(titulo).font(.system(size: 12)).foregroundStyle(Color.textoSecundario)
-            Text(valor).font(.system(size: 16, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.7)
-            Text(sub).font(.system(size: 12, weight: colorSub == .textoSecundario ? .regular : .semibold)).foregroundStyle(colorSub)
+            Text(titulo).fuente(12).foregroundStyle(Color.textoSecundario)
+            Text(valor).fuente(16, .heavy).lineLimit(1).minimumScaleFactor(0.7)
+            Text(sub).fuente(12, colorSub == .textoSecundario ? .regular : .semibold).foregroundStyle(colorSub)
                 .lineLimit(1).minimumScaleFactor(0.8)
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
@@ -130,14 +130,14 @@ struct DetalleDeudaView: View {
         let capital = max(0, pago - interes)
         let fc = pago > 0 ? (capital / pago).double : 0
         return VStack(alignment: .leading, spacing: 10) {
-            Text("Así se reparte tu próxima cuota").font(.system(size: 14, weight: .bold))
+            Text("Así se reparte tu próxima cuota").fuente(14, .bold)
             BarraApilada(partes: [(fc, Color.acento), (1 - fc, Color.gastoBarra)], alto: 12)
             HStack {
                 Text("Capital \(capital.moneda(moneda)) · \(ResumenDeudas.porcentaje(fc, decimales: 0))").foregroundStyle(Color.acentoTexto)
                 Spacer()
                 Text("Intereses \(min(interes, pago).moneda(moneda)) · \(ResumenDeudas.porcentaje(1 - fc, decimales: 0))").foregroundStyle(Color.gasto)
             }
-            .font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+            .fuente(12, .semibold).lineLimit(1).minimumScaleFactor(0.8)
         }
         .tarjeta(radio: 22, padding: 16)
     }
@@ -149,7 +149,7 @@ struct DetalleDeudaView: View {
         let puntos = ResumenDeudas.puntos(saldo: d.saldo.double, cuota: d.cuota.double, tasaMensual: d.tasaMensual)
         if let maximo = puntos.first?.saldo, maximo > 0 {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Saldo proyectado").font(.system(size: 14, weight: .bold))
+                Text("Saldo proyectado").fuente(14, .bold)
                 HStack(alignment: .bottom, spacing: 10) {
                     ForEach(puntos.indices, id: \.self) { i in
                         let p = puntos[i]
@@ -161,7 +161,7 @@ struct DetalleDeudaView: View {
                                 .frame(height: final ? 4 : max(4, 110 * p.saldo / maximo))
                                 .frame(height: 110, alignment: .bottom)
                             Text(i == 0 ? "Hoy" : ResumenDeudas.mes(p.mes, desde: .now, corto: true, calendar: cal))
-                                .font(.system(size: 11, weight: .semibold))
+                                .fuente(11, .semibold)
                                 .foregroundStyle(final ? Color.ingreso : Color.textoSecundario)
                                 .lineLimit(1).minimumScaleFactor(0.7)
                         }

@@ -15,7 +15,7 @@ struct SelectorPeriodoView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Ver movimientos de…").font(.system(size: 19, weight: .heavy))
+            Text("Ver movimientos de…").fuente(19, .heavy)
             Segmentado(opciones: [(false, "Mes financiero"), (true, "Año")], seleccion: $porAno)
             ScrollView {
                 VStack(spacing: 4) {
@@ -35,7 +35,7 @@ struct SelectorPeriodoView: View {
             }
             Text(diaInicio == 1 ? "Tu mes financiero va del 1 al último día del mes. Cámbialo en Ajustes."
                                 : "Tu mes financiero va del día \(diaInicio) al \(diaInicio - 1). Cámbialo en Ajustes.")
-                .font(.system(size: 12)).foregroundStyle(Color.textoSecundario).padding(.horizontal, 4)
+                .fuente(12).foregroundStyle(Color.textoSecundario).padding(.horizontal, 4)
         }
         .foregroundStyle(Color.texto)
         .padding(.horizontal, 20)
@@ -56,16 +56,16 @@ struct SelectorPeriodoView: View {
         } label: {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(titulo).font(.system(size: 15, weight: .bold))
-                    Text(sub).font(.system(size: 12)).foregroundStyle(Color.textoSecundario)
+                    Text(titulo).fuente(15, .bold)
+                    Text(sub).fuente(12).foregroundStyle(Color.textoSecundario)
                 }
                 Spacer()
                 if actual {
-                    Text("ACTUAL").font(.system(size: 11, weight: .heavy)).foregroundStyle(Color.acentoTexto)
+                    Text("ACTUAL").fuente(11, .heavy).foregroundStyle(Color.acentoTexto)
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(Color.acentoSuave, in: Capsule())
                 }
-                if sel { Image(systemName: "checkmark").font(.system(size: 16, weight: .heavy)).foregroundStyle(Color.acentoTexto) }
+                if sel { Image(systemName: "checkmark").fuente(16, .heavy).foregroundStyle(Color.acentoTexto) }
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 11)

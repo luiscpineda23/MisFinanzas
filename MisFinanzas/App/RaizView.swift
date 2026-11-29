@@ -24,6 +24,8 @@ struct RaizView: View {
             }
         }
         .preferredColorScheme(a?.apariencia.esquema)
+        // shortcut: los tamaños de accesibilidad (AX1+) rompen el teclado y la barra de pestañas; diseñar un layout aparte si se piden.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .onChange(of: fase) { _, nueva in
             if nueva == .background { bloqueada = true }
             // Al volver, los avisos se recorren: pudo empezar un periodo nuevo o pasar un aviso.

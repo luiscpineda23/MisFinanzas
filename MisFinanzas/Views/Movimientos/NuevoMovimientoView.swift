@@ -30,10 +30,10 @@ struct NuevoMovimientoView: View {
     var body: some View {
         VStack(spacing: 14) {
             HStack {
-                Text("Nuevo movimiento").font(.system(size: 20, weight: .heavy))
+                Text("Nuevo movimiento").fuente(20, .heavy)
                 Spacer()
                 Button { cerrar() } label: {
-                    Image(systemName: "xmark").font(.system(size: 15, weight: .bold))
+                    Image(systemName: "xmark").fuente(15, .bold)
                         .frame(width: 40, height: 40)
                         .background(Color.superficieSuave, in: Circle())
                 }
@@ -45,11 +45,11 @@ struct NuevoMovimientoView: View {
 
             VStack(spacing: 2) {
                 HStack(spacing: 6) {
-                    Text("Monto").font(.system(size: 13, weight: .medium)).foregroundStyle(Color.textoSecundario)
+                    Text("Monto").fuente(13, .medium).foregroundStyle(Color.textoSecundario)
                     selectorMoneda
                 }
                 Text((esIngreso ? monto : -monto).monedaConSigno(otra ?? base))
-                    .font(.system(size: 42, weight: .heavy))
+                    .fuente(42, .heavy)
                     .foregroundStyle(esIngreso ? Color.ingreso : Color.texto)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
@@ -60,7 +60,7 @@ struct NuevoMovimientoView: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
                 ForEach(categorias, id: \.self) { c in
                     Button { categoria = c } label: {
-                        Text(c).font(.system(size: 12, weight: .bold))
+                        Text(c).fuente(12, .bold)
                             .lineLimit(1).minimumScaleFactor(0.8)
                             .foregroundStyle(c == categoria ? tinte.fuerte : Color.textoSecundario)
                             .frame(maxWidth: .infinity, minHeight: 38)
@@ -78,7 +78,7 @@ struct NuevoMovimientoView: View {
                         .environment(\.locale, Locale(identifier: "es_CO"))
                 }
                 campo("Nota") {
-                    TextField("Opcional", text: $nota).font(.system(size: 14, weight: .semibold))
+                    TextField("Opcional", text: $nota).fuente(14, .semibold)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -89,7 +89,7 @@ struct NuevoMovimientoView: View {
                         Group {
                             if t == "⌫" { Image(systemName: "delete.left") } else { Text(t) }
                         }
-                        .font(.system(size: 20, weight: .bold))
+                        .fuente(20, .bold)
                         .frame(maxWidth: .infinity, minHeight: 48)
                         .background(Color.fondo, in: RoundedRectangle(cornerRadius: 14))
                     }
@@ -99,7 +99,7 @@ struct NuevoMovimientoView: View {
             }
 
             Button(action: guardar) {
-                Text("Guardar movimiento").font(.system(size: 16, weight: .heavy))
+                Text("Guardar movimiento").fuente(16, .heavy)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, minHeight: 56)
                     .background(Color.acento.opacity(listo ? 1 : 0.4), in: RoundedRectangle(cornerRadius: 18))
@@ -137,9 +137,9 @@ struct NuevoMovimientoView: View {
         } label: {
             HStack(spacing: 2) {
                 Text(otra ?? base)
-                Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
+                Image(systemName: "chevron.down").fuente(9, .bold)
             }
-            .font(.system(size: 11, weight: .heavy)).foregroundStyle(Color.acentoTexto)
+            .fuente(11, .heavy).foregroundStyle(Color.acentoTexto)
             .padding(.horizontal, 8).padding(.vertical, 3)
             .background(Color.acentoSuave, in: Capsule())
         }
@@ -160,12 +160,12 @@ struct NuevoMovimientoView: View {
                 Text("No hay tasa para \(otra ?? "")")
             }
         }
-        .font(.system(size: 12, weight: .medium)).foregroundStyle(Color.textoSecundario)
+        .fuente(12, .medium).foregroundStyle(Color.textoSecundario)
     }
 
     private func campo(_ titulo: String, @ViewBuilder contenido: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(titulo).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.textoSecundario)
+            Text(titulo).fuente(11, .semibold).foregroundStyle(Color.textoSecundario)
             contenido()
         }
         .padding(.horizontal, 12)

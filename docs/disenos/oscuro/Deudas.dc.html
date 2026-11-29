@@ -26,7 +26,7 @@ a{color:#8EA6FF;text-decoration:none}a:hover{color:#B9C8FF}
 
     <div class="a" style="display: flex; justify-content: space-between; align-items: center">
       <h1 style="margin: 0; font-size: 26px; font-weight: 800">Deudas</h1>
-      <a href="NuevaDeudaOscuro.dc.html" class="p" aria-label="Agregar deuda" style="width: 44px; height: 44px; border-radius: 14px; background: #151B2E; display: flex; align-items: center; justify-content: center">
+      <a href="NuevaDeuda.dc.html" class="p" aria-label="Agregar deuda" style="width: 44px; height: 44px; border-radius: 14px; background: #151B2E; display: flex; align-items: center; justify-content: center">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       </a>
     </div>
@@ -49,13 +49,13 @@ a{color:#8EA6FF;text-decoration:none}a:hover{color:#B9C8FF}
       </div>
       <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 0 4px">
         <span style="font-size: 12px; color: #94A3B8; font-weight: 500">{{hint}}</span>
-        <a href="BolaDeNieveOscuro.dc.html" style="font-size: 12px; font-weight: 700; white-space: nowrap">Ver plan →</a>
+        <a href="BolaDeNieve.dc.html" style="font-size: 12px; font-weight: 700; white-space: nowrap">Ver plan →</a>
       </div>
     </div>
 
     <div class="a d3" style="display: flex; flex-direction: column; gap: 10px">
       <sc-for list="{{debts}}" as="d" hint-placeholder-count="3">
-        <a href="DetalleDeudaOscuro.dc.html" class="p" style="color: #F1F5F9; background: #151B2E; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border: {{d.ring}}; transition: border-color .3s ease">
+        <a href="DetalleDeuda.dc.html" class="p" style="color: #F1F5F9; background: #151B2E; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border: {{d.ring}}; transition: border-color .3s ease">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
             <div style="display: flex; align-items: center; gap: 8px; min-width: 0">
               <div style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 15px; font-weight: 700">{{d.name}}</span><span style="font-size: 11px; font-weight: 600; color: #94A3B8">{{d.tipo}}</span></div>
@@ -76,15 +76,15 @@ a{color:#8EA6FF;text-decoration:none}a:hover{color:#B9C8FF}
   </div>
 
   <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 86px; background: rgba(17,22,38,.94); border-top: 1px solid #232B42; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 10px; box-sizing: border-box">
-    <a href="MainOscuro.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #8B97AD">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #8B97AD">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Inicio</a>
-    <a href="MovimientosOscuro.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #8B97AD">
+    <a href="Movimientos.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #8B97AD">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Movimientos</a>
-    <a href="NuevoMovimientoOscuro.dc.html" aria-label="Nuevo movimiento" class="p" style="justify-self: center; margin-top: -26px; width: 60px; height: 60px; border-radius: 22px; background: #2F5BFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 24px -10px rgba(47,91,255,.8)">
+    <a href="NuevoMovimiento.dc.html" aria-label="Nuevo movimiento" class="p" style="justify-self: center; margin-top: -26px; width: 60px; height: 60px; border-radius: 22px; background: #2F5BFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 24px -10px rgba(47,91,255,.8)">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
-    <a href="GastosFijosOscuro.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #8B97AD">
+    <a href="GastosFijos.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #8B97AD">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Fijos</a>
-    <a href="DeudasOscuro.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #8EA6FF">
+    <a href="Deudas.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #8EA6FF">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Deudas</a>
   </nav>
 </div>
