@@ -68,11 +68,14 @@ struct AjustesView: View {
                     }
                     Divider().overlay(Color.superficieSuave)
                     fila {
-                        // shortcut: solo lectura hasta la Fase 8 (multimoneda), que agrega el cambio de moneda base.
+                        // shortcut: cambiar la base no convierte lo ya guardado (se avisa); convertir todo si se pide.
                         HStack {
                             Text("Moneda")
                             Spacer()
-                            Text(a.monedaBase).foregroundStyle(Color.textoSecundario)
+                            Picker("Moneda", selection: $a.monedaBase) {
+                                ForEach(TasasDeCambio.monedas, id: \.self) { Text($0) }
+                            }
+                            .labelsHidden().pickerStyle(.menu).tint(Color.textoSecundario)
                         }
                     }
                     Divider().overlay(Color.superficieSuave)
@@ -109,6 +112,10 @@ struct AjustesView: View {
         // El periodo y los avisos dependen del día de inicio y del día hábil.
         .onChange(of: a.diaInicio) { sincronizar() }
         .onChange(of: a.habilAnterior) { sincronizar() }
+        .onChange(of: a.monedaBase) { _, nueva in
+            try? contexto.save()
+            aviso = "Desde ahora los montos se muestran en \(nueva). Los que ya guardaste no se convierten."
+        }
     }
 
     /// AJU-02: PER-01, PER-03 y PER-05.

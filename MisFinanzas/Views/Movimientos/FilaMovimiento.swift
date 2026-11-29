@@ -32,8 +32,10 @@ struct FilaMovimiento: View {
     }
 
     private var subtitulo: String {
-        let base = m.nota.isEmpty ? (m.esIngreso ? "Ingreso" : "Gasto") : m.categoria
-        return conFecha ? "\(Fechas.tituloDia(m.fecha, hoy: .now)) · \(base)" : base
+        var partes = [m.nota.isEmpty ? (m.esIngreso ? "Ingreso" : "Gasto") : m.categoria]
+        if conFecha { partes.insert(Fechas.tituloDia(m.fecha, hoy: .now), at: 0) }
+        if let o = m.montoOriginal, let c = m.monedaOriginal { partes.append(o.moneda(c)) }
+        return partes.joined(separator: " · ")
     }
 
     static func icono(_ m: Movimiento) -> String {

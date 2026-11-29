@@ -96,6 +96,20 @@ final class CapturasUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Comprometido este mes"].waitForExistence(timeout: 2))
     }
 
+    /// Usa la red real (open.er-api.com) la primera vez; después, la caché.
+    func testMovimientoEnDolares() {
+        app.buttons["Nuevo movimiento"].tap()
+        app.buttons["Moneda COP"].tap()
+        app.buttons["USD"].tap()
+        for t in ["5", "0"] { app.buttons[t].tap() }
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '≈'")).firstMatch.waitForExistence(timeout: 10))
+        captura("nuevo-movimiento-usd")
+        app.buttons["Guardar movimiento"].tap()
+        app.buttons["Movimientos"].tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'US$'")).firstMatch.waitForExistence(timeout: 2))
+        captura("movimientos-usd")
+    }
+
     func testAjustes() {
         app.buttons["Perfil y ajustes"].tap()
         XCTAssertTrue(app.staticTexts["Tu mes financiero"].waitForExistence(timeout: 2))

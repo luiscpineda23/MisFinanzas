@@ -9,6 +9,11 @@ final class Movimiento {
     var categoria: String
     var fecha: Date
     var nota: String
+    /// Si se registró en otra moneda: el monto como se ingresó, su moneda y cuánto valía 1 en la base (MON-02).
+    /// `monto` ya está convertido, así que los totales no cambian cuando cambian las tasas.
+    var montoOriginal: Decimal?
+    var monedaOriginal: String?
+    var tasaUsada: Decimal?
 
     init(monto: Decimal, esIngreso: Bool, categoria: String, fecha: Date = .now, nota: String = "") {
         self.monto = monto

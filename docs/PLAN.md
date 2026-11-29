@@ -65,9 +65,11 @@ Notas: el periodo de Inicio usa el mismo selector de Movimientos (mes financiero
 Notas: Face ID solo se activa si el iPhone puede autenticar (biometría o código). Al activar notificaciones se pide permiso; si el usuario lo niega, el interruptor vuelve a apagado con un aviso. Cambiar el día de inicio o el día hábil reprograma los recordatorios. La moneda es de solo lectura hasta la Fase 8. Tipos de deuda: lista con uso; se pueden borrar los que no tienen deudas.
 
 ## Fase 8 — Multimoneda
-- [ ] Moneda base en Ajustes (MON-01, AJU-05)
-- [ ] `Services/TasasDeCambioService` + caché, probado con un `URLProtocol` falso (MON-03, MON-04)
-- [ ] Moneda opcional en Nuevo movimiento, con la conversión guardada al momento de guardar (MON-02)
+- [x] Moneda base en Ajustes (MON-01, AJU-05)
+- [x] `Services/TasasDeCambio` + caché, probado con un `URLProtocol` falso (MON-03, MON-04)
+- [x] Moneda opcional en Nuevo movimiento, con la conversión guardada al momento de guardar (MON-02)
+
+Notas: monedas COP, USD, EUR, MXN y GBP. La caché (Caches/tasas.json) se usa sin consultar si tiene menos de 12 h; sin conexión se usa la que haya, de la misma base. Sin tasas, la hoja vuelve a la moneda base con un aviso. Cambiar la moneda base no convierte lo ya guardado (se avisa). El teclado solo admite enteros, también en USD/EUR.
 
 ## Fase 9 — Pulido y documentación
 - [ ] Animaciones y Reducir movimiento (UX-02, UX-03)
