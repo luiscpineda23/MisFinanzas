@@ -10,12 +10,12 @@ Reglas:
 ---
 
 ## Fase 0 — Base del proyecto
-- [ ] Deployment target iOS 17.0 y Swift 6 en el target (GEN-01)
-- [ ] Quitar `import Playgrounds` / `#Playground` de `ContentView.swift`
-- [ ] Target de pruebas `MisFinanzasTests` (GEN-08)
-- [ ] Carpetas: `App/`, `Models/`, `ViewModels/`, `Views/{Inicio,Movimientos,Fijos,Deudas,Ajustes,Componentes}/`, `Services/`, `Calculators/`, `Utilities/`
-- [ ] Color Sets claro/oscuro para cada token de DISENO §1 (GEN-05)
-- [ ] Formato de moneda con `FormatStyle.currency` y locale `es_CO` (GEN-03, GEN-04)
+- [x] Deployment target iOS 17.0 y Swift 6 en el target (GEN-01); solo iPhone, orientación vertical
+- [x] Quitar `import Playgrounds` / `#Playground` de `ContentView.swift`
+- [x] Target de pruebas `MisFinanzasTests` (GEN-08)
+- [x] Carpetas `App/` y `Utilities/`; las demás (`Models/`, `Views/…`, `Calculators/`…) se crean con su primer archivo, porque git no guarda carpetas vacías
+- [x] Color Sets claro/oscuro para cada token de DISENO §1 (GEN-05)
+- [x] Formato de moneda con `FormatStyle.currency` y locale `es_CO` (GEN-03, GEN-04)
 
 ## Fase 1 — Lógica pura (`Calculators/`), con pruebas primero
 - [ ] `InteresCalculator`: tasa mensual EA/MV, interés del mes, abono a capital, meses restantes, fecha final (CALC-01 a CALC-03, DEU-06)
