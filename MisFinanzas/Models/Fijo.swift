@@ -3,6 +3,8 @@ import SwiftData
 
 @Model
 final class Fijo {
+    /// Identifica sus notificaciones pendientes.
+    var uuid = UUID()
     var nombre: String
     /// Monto por pago (no mensualizado).
     var monto: Decimal
@@ -26,6 +28,11 @@ final class Fijo {
         self.recordatorio = recordatorio
         self.diasAntes = diasAntes
     }
+
+    /// Lo que pesa en un mes: monto × pagos al año / 12.
+    var mensual: Decimal { monto * Decimal(frecuencia.pagosPorAno) / 12 }
+
+    func pagado(en p: PeriodoFinanciero.Periodo) -> Bool { pagos.contains { $0.inicioPeriodo == p.inicio } }
 }
 
 /// Marca de pagado/recibido de un fijo en un periodo financiero (FIJ-05).

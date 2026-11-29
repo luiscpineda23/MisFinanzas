@@ -10,6 +10,9 @@ final class CapturasUITests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments = ["-ejemplo"]
         app.launch()
+        // Permiso de notificaciones (lo pide la sincronización de recordatorios al abrir).
+        let alerta = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if alerta.waitForExistence(timeout: 3) { alerta.buttons.element(boundBy: 1).tap() }
     }
 
     func testMovimientos() {
@@ -31,6 +34,25 @@ final class CapturasUITests: XCTestCase {
         app.buttons["Guardar movimiento"].tap()
         app.buttons["Movimientos"].tap()
         XCTAssertTrue(app.staticTexts["− $ 186.500"].firstMatch.exists || app.staticTexts.containing(NSPredicate(format: "label CONTAINS '186.500'")).count > 0)
+    }
+
+    func testFijos() {
+        app.buttons["Fijos"].tap()
+        captura("fijos")
+        app.buttons["Marcar como pagado"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Pagado"].waitForExistence(timeout: 2))
+        captura("fijos-pagado")
+        app.buttons["Ingresos"].tap()
+        captura("fijos-ingresos")
+        app.buttons["Agregar ingreso fijo"].tap()
+        captura("nuevo-fijo-ingreso")
+        app.buttons["Gasto fijo"].tap()
+        app.buttons["Quincenal"].tap()
+        captura("nuevo-fijo-quincenal")
+        app.buttons["Cerrar"].tap()
+        app.buttons["Gastos"].tap()
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Internet hogar'")).firstMatch.tap()
+        captura("editar-fijo")
     }
 
     private func captura(_ nombre: String) {

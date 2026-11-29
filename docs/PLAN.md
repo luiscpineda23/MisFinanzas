@@ -39,9 +39,11 @@ Reglas:
 Notas: la lógica vive en `ViewModels/ResumenMovimientos.swift`, `Calculators/Teclado.swift` y `Utilities/Fechas.swift`, con pruebas en `MovimientosTests`. El target `MisFinanzasUITests` recorre las pantallas con datos de ejemplo (argumento de lanzamiento `-ejemplo`, solo en DEBUG) y guarda capturas en el `.xcresult`.
 
 ## Fase 4 — Fijos
-- [ ] Pantalla Fijos: selector, resúmenes, lista con ✓ por periodo y campana (FIJ-01 a FIJ-05)
-- [ ] Hoja Nuevo fijo con frecuencias y resumen (FIJ-06 a FIJ-08, FIJ-10)
-- [ ] `Services/Notificaciones`: programar, actualizar y cancelar (FIJ-09)
+- [x] Pantalla Fijos: selector, resúmenes, lista con ✓ por periodo y campana (FIJ-01 a FIJ-05)
+- [x] Hoja Nuevo fijo con frecuencias y resumen (FIJ-06 a FIJ-08, FIJ-10)
+- [x] `Services/Notificaciones`: programar, actualizar y cancelar (FIJ-09)
+
+Notas: los totales usan el monto mensualizado (un quincenal de 100.000 pesa 200.000 al mes). La misma hoja sirve para editar y eliminar (se abre al tocar la fila). Los avisos se recalculan todos juntos (`Notificaciones.sincronizar`) al guardar, borrar, marcar ✓, cambiar la campana y al volver a la app: 2 por fijo, a las 9:00, y se omiten los de pagos ya marcados en el periodo actual.
 
 ## Fase 5 — Deudas
 - [ ] Pantalla Deudas: tarjeta de intereses, estrategia, lista ordenada (DEU-01 a DEU-03, DEU-13)

@@ -95,13 +95,14 @@
         "TARGETED_DEVICE_FAMILY": "1",
         "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/MisFinanzas.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MisFinanzas",
       },
-    },
-    {
+    }, {
       "name": "MisFinanzasUITests",
       "id": "000000000000000300000000",
       "product": "Products/MisFinanzasUITests.xctest",
       "product-type": "bundle.ui-testing",
-      "dependencies": [ "MisFinanzas" ],
+      "dependencies": [
+        "MisFinanzas",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",

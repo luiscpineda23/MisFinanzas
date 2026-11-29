@@ -53,4 +53,30 @@ final class FijosTests: XCTestCase {
         // Anual usa [día, mes].
         XCTAssertEqual(Frecuencia.anual.proxima(dias: [15, 3], desde: d(2026, 11, 29), calendar: cal), d(2027, 3, 15))
     }
+
+    func testEtiquetas() {
+        XCTAssertEqual(ResumenFijos.etiquetaDia(.mensual, dias: [5]), "Día 5")
+        XCTAssertEqual(ResumenFijos.etiquetaDia(.quincenal, dias: [5, 20]), "Días 5 y 20")
+        XCTAssertEqual(ResumenFijos.etiquetaDia(.semanal, dias: [7]), "Domingo")
+        XCTAssertEqual(ResumenFijos.etiquetaDia(.anual, dias: [15, 3]), "15 mar")
+        let hoy = d(2026, 11, 29)
+        XCTAssertEqual(ResumenFijos.cuando(hoy, hoy: hoy, calendar: cal), "Hoy")
+        XCTAssertEqual(ResumenFijos.cuando(d(2026, 11, 30), hoy: hoy, calendar: cal), "En 1 día")
+        XCTAssertEqual(ResumenFijos.cuando(d(2026, 12, 5), hoy: hoy, calendar: cal), "En 6 días")
+    }
+
+    func testAvisos() {
+        let ahora = cal.date(from: DateComponents(year: 2026, month: 11, day: 29, hour: 12))!
+        let nueve = { (a: Int, m: Int, dia: Int) in self.cal.date(from: DateComponents(year: a, month: m, day: dia, hour: 9))! }
+        // Pago el 5 de dic con aviso 3 días antes → 2 dic a las 9:00, y luego el de enero.
+        let r = ResumenFijos.avisos(.mensual, dias: [5], diasAntes: 3, desde: ahora, calendar: cal)
+        XCTAssertEqual(r.map(\.aviso), [nueve(2026, 12, 2), nueve(2027, 1, 2)])
+        XCTAssertEqual(r.map(\.pago), [d(2026, 12, 5), d(2027, 1, 5)])
+        // El aviso del pago del 1 de dic (28 nov) ya pasó: se salta a enero.
+        XCTAssertEqual(ResumenFijos.avisos(.mensual, dias: [1], diasAntes: 3, desde: ahora, cantidad: 1, calendar: cal).map(\.pago), [d(2027, 1, 1)])
+        // Un pago ya marcado en el periodo no genera aviso.
+        let omitido = ResumenFijos.avisos(.mensual, dias: [5], diasAntes: 3, desde: ahora, cantidad: 1,
+                                          omitir: { $0 == self.d(2026, 12, 5) }, calendar: cal)
+        XCTAssertEqual(omitido.map(\.pago), [d(2027, 1, 5)])
+    }
 }

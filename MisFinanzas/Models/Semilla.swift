@@ -41,6 +41,16 @@ enum Semilla {
             context.insert(Movimiento(monto: 260_000, esIngreso: false, categoria: "Servicios", fecha: f, nota: "Servicios públicos"))
             context.insert(Movimiento(monto: Decimal(180_000 + mes % 3 * 90_000), esIngreso: false, categoria: "Ocio", fecha: f))
         }
+        // Los fijos de GastosFijos.dc.html.
+        let fijos: [(String, Decimal, Bool, Int, Bool)] = [
+            ("Arriendo", 1_400_000, false, 1, true), ("Internet hogar", 95_000, false, 5, true),
+            ("Cuota tarjeta Visa", 620_000, false, 8, true), ("Plan celular", 65_000, false, 12, false),
+            ("Seguro del carro", 210_000, false, 15, true), ("Servicios públicos", 260_000, false, 20, false),
+            ("Salario", 6_280_000, true, 20, true), ("Arriendo del apartaestudio", 900_000, true, 5, true),
+        ]
+        for f in fijos {
+            context.insert(Fijo(nombre: f.0, monto: f.1, esIngreso: f.2, dias: [f.3], recordatorio: f.4))
+        }
         let a = try context.fetch(FetchDescriptor<Ajustes>()).first
         a?.nombre = "Luis Carlos"
         a?.diaInicio = 20

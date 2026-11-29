@@ -8,6 +8,7 @@ enum Pestana: Hashable {
 /// Bloqueo con Face ID (SEG-01) y las 5 pestañas con el `+` central (GEN-06).
 struct RaizView: View {
     @Environment(\.scenePhase) private var fase
+    @Environment(\.modelContext) private var contexto
     @Query private var ajustes: [Ajustes]
     @State private var bloqueada = true
     @State private var pestana = Pestana.inicio
@@ -25,6 +26,8 @@ struct RaizView: View {
         .preferredColorScheme(a?.apariencia.esquema)
         .onChange(of: fase) { _, nueva in
             if nueva == .background { bloqueada = true }
+            // Al volver, los avisos se recorren: pudo empezar un periodo nuevo o pasar un aviso.
+            if nueva == .active { Task { await Notificaciones.sincronizar(contexto) } }
         }
     }
 
