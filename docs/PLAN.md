@@ -1,0 +1,67 @@
+# Plan — MisFinanzas
+
+Meta: que la app haga todo lo que describe el [`README.md`](../README.md). Los requisitos y sus criterios de aceptación están en [`REQUISITOS.md`](REQUISITOS.md); cada tarea cita sus IDs.
+
+Reglas:
+- Cada fase termina con la app compilando, las pruebas en verde y la pantalla verificada en el simulador (claro y oscuro) contra su `.dc.html`.
+- La lógica va en `Calculators/` y se prueba **antes** que la vista.
+- Verificación: `xcodebuild -scheme MisFinanzas -destination 'platform=iOS Simulator,name=iPhone 17' build test`.
+
+---
+
+## Fase 0 — Base del proyecto
+- [ ] Deployment target iOS 17.0 y Swift 6 en el target (GEN-01)
+- [ ] Quitar `import Playgrounds` / `#Playground` de `ContentView.swift`
+- [ ] Target de pruebas `MisFinanzasTests` (GEN-08)
+- [ ] Carpetas: `App/`, `Models/`, `ViewModels/`, `Views/{Inicio,Movimientos,Fijos,Deudas,Ajustes,Componentes}/`, `Services/`, `Calculators/`, `Utilities/`
+- [ ] Color Sets claro/oscuro para cada token de DISENO §1 (GEN-05)
+- [ ] Formato de moneda con `FormatStyle.currency` y locale `es_CO` (GEN-03, GEN-04)
+
+## Fase 1 — Lógica pura (`Calculators/`), con pruebas primero
+- [ ] `InteresCalculator`: tasa mensual EA/MV, interés del mes, abono a capital, meses restantes, fecha final (CALC-01 a CALC-03, DEU-06)
+- [ ] `PlanDePago`: traducción de `simulate()`; las pruebas comparan con el JS del diseño (CALC-04)
+- [ ] `FestivosColombia` + `PeriodoFinanciero`: periodo de una fecha, periodos anteriores, año, día hábil anterior (PER-02 a PER-04)
+- [ ] `FijosCalculator`: pagos al año, mensualizado, % de ingresos, próxima fecha (CALC-05, FIJ-08, FIJ-10)
+
+## Fase 2 — Modelos y estructura de la app
+- [ ] Modelos SwiftData: `Movimiento`, `Fijo`, `PagoFijo`, `Deuda`, `TipoDeuda`, `Ajustes` (GEN-02, FIJ-05)
+- [ ] Datos iniciales: tipos de deuda predeterminados y `Ajustes` único (DEU-08)
+- [ ] `TabView` con 5 pestañas y el `+` central (GEN-06)
+- [ ] Bloqueo con Face ID y alternativa del código (SEG-01 a SEG-03)
+
+## Fase 3 — Movimientos
+- [ ] Componentes: tarjeta, fila de lista, chip, selector segmentado, hoja inferior, teclado numérico (UX-01)
+- [ ] Hoja Nuevo movimiento (MOV-01 a MOV-03)
+- [ ] Lista agrupada, filtros y buscador (MOV-04, MOV-05)
+- [ ] Hoja de periodo y gastos por categoría (MOV-06, MOV-08)
+- [ ] Vista anual con Swift Charts (MOV-07)
+
+## Fase 4 — Fijos
+- [ ] Pantalla Fijos: selector, resúmenes, lista con ✓ por periodo y campana (FIJ-01 a FIJ-05)
+- [ ] Hoja Nuevo fijo con frecuencias y resumen (FIJ-06 a FIJ-08, FIJ-10)
+- [ ] `Services/Notificaciones`: programar, actualizar y cancelar (FIJ-09)
+
+## Fase 5 — Deudas
+- [ ] Pantalla Deudas: tarjeta de intereses, estrategia, lista ordenada (DEU-01 a DEU-03, DEU-13)
+- [ ] Hoja Nueva deuda con vista previa y selector de tipo (DEU-04 a DEU-09)
+- [ ] Detalle de deuda y Registrar pago (DEU-10, DEU-11)
+- [ ] Plan de pago con abono extra (DEU-12)
+
+## Fase 6 — Inicio
+- [ ] Saludo, periodo, avatar (INI-01, INI-02)
+- [ ] Balance, próximos pagos, intereses del mes, último movimiento (INI-03 a INI-06)
+
+## Fase 7 — Ajustes
+- [ ] Nombre, mes financiero, Face ID, apariencia, notificaciones, tipos de deuda (AJU-01 a AJU-07, PER-01, PER-05)
+
+## Fase 8 — Multimoneda
+- [ ] Moneda base en Ajustes (MON-01, AJU-05)
+- [ ] `Services/TasasDeCambioService` + caché, probado con un `URLProtocol` falso (MON-03, MON-04)
+- [ ] Moneda opcional en Nuevo movimiento, con la conversión guardada al momento de guardar (MON-02)
+
+## Fase 9 — Pulido y documentación
+- [ ] Animaciones y Reducir movimiento (UX-02, UX-03)
+- [ ] Accesibilidad: etiquetas, Dynamic Type (UX-04 a UX-06)
+- [ ] Capturas en `docs/screenshots/` (`inicio`, `fijos`, `deudas`, `plan`)
+- [ ] README: requisitos de Xcode, iOS y Swift; MV como tasa mensual; regla del día hábil anterior; red solo para tasas; marcadores `[TU-USUARIO]` y `[ENLACE A TU PERFIL]`
+- [ ] Diseños: enlaces `*Oscuro.dc.html` rotos en `docs/disenos/oscuro/`

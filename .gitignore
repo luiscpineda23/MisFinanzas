@@ -8,3 +8,6 @@ xcuserdata/
 # Build
 DerivedData/
 build/
+
+# graphify
+graphify-out/

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plan de pago</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F5BFF;text-decoration:none}a:hover{color:#1E40D6}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.a{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}
+.p{transition:transform .15s ease}.p:active{transform:scale(.95)}
+.seg{transition:background .3s ease,color .3s ease,box-shadow .3s ease}
+input[type=range]{accent-color:#2F5BFF}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F4F6FB; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F172A">
+  <div style="padding: 54px 20px 0; display: flex; flex-direction: column; gap: 14px">
+
+    <div class="a" style="display: flex; align-items: center; gap: 10px">
+      <a href="Deudas.dc.html" aria-label="Volver" class="p" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800">Plan de pago</h1>
+    </div>
+
+    <div class="a d1" role="tablist" aria-label="Estrategia" style="background: #E6EAF2; border-radius: 14px; padding: 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px">
+      <button role="tab" class="seg" onClick="{{pickAval}}" style="all: unset; cursor: pointer; text-align: center; height: 38px; line-height: 38px; border-radius: 11px; font-size: 14px; font-weight: 700; background: {{avalBg}}; color: {{avalColor}}; box-shadow: {{avalShadow}}">Avalancha</button>
+      <button role="tab" class="seg" onClick="{{pickBola}}" style="all: unset; cursor: pointer; text-align: center; height: 38px; line-height: 38px; border-radius: 11px; font-size: 14px; font-weight: 700; background: {{bolaBg}}; color: {{bolaColor}}; box-shadow: {{bolaShadow}}">Bola de nieve</button>
+    </div>
+
+    <div class="a d1" style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <label for="extra" style="font-size: 14px; font-weight: 700">Abono extra mensual</label>
+        <span style="font-size: 17px; font-weight: 800; color: #2F5BFF">{{extraTxt}}</span>
+      </div>
+      <input id="extra" type="range" min="0" max="500000" step="50000" value="{{extra}}" onInput="{{onExtra}}" style="width: 100%; height: 28px; margin: 0">
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6478; font-weight: 600"><span>$ 0</span><span>$ 500.000</span></div>
+    </div>
+
+    <div class="a d2" style="background: #2F5BFF; border-radius: 24px; padding: 18px 20px; color: #FFFFFF; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 18px 40px -18px rgba(47,91,255,.7)">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 500">Libre de deudas en</span>
+        <span style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em">{{months}} meses</span>
+        <span style="font-size: 14px; font-weight: 600">{{doneDate}}</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="background: rgba(255,255,255,.16); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 500">Intereses totales</span><span style="font-size: 15px; font-weight: 700">{{interest}}</span></div>
+        <div style="background: rgba(255,255,255,.16); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 500">{{compareLabel}}</span><span style="font-size: 15px; font-weight: 700">{{compare}}</span></div>
+      </div>
+    </div>
+
+    <div class="a d3" style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 700">Orden de pago</h2>
+      <div style="background: #FFFFFF; border-radius: 22px; padding: 6px 16px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+          <div style="display: flex; gap: 14px; align-items: stretch">
+            <div style="display: flex; flex-direction: column; align-items: center; padding-top: 12px">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: #E3E9FF; color: #1E40D6; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{s.n}}</span>
+              <span style="flex: 1; width: 2px; background: {{s.line}}; margin-top: 4px"></span>
+            </div>
+            <div style="flex: 1; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; border-bottom: {{s.border}}">
+              <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">{{s.name}}</span><span style="font-size: 12px; color: #5B6478">{{s.detail}}</span></div>
+              <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #5B6478">Pagada en</span><span style="font-size: 14px; font-weight: 800; color: #15803D">{{s.when}}</span></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <span style="font-size: 11px; color: #5B6478; padding: 0 4px">Cálculo aproximado con tus cuotas actuales. Cuando terminas una deuda, su cuota pasa a la siguiente.</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'bola', extra: 200000 };
+  }
+  simulate(mode, extra) {
+    const base = [
+      { name: 'Tarjeta Visa', bal: 3200000, ea: 0.285, pay: 620000 },
+      { name: 'Préstamo del banco', bal: 8400000, ea: 0.172, pay: 380000 },
+      { name: 'Celular', bal: 830000, ea: 0.126, pay: 180000 }
+    ].map((d) => ({ ...d, r: Math.pow(1 + d.ea, 1 / 12) - 1, done: 0 }));
+    const order = base.slice().sort((a, b) => mode === 'aval' ? b.ea - a.ea : a.bal - b.bal);
+    const budget = base.reduce((s, d) => s + d.pay, 0) + extra;
+    let m = 0, interest = 0;
+    while (base.some((d) => d.bal > 0.5) && m < 240) {
+      m++;
+      let left = budget;
+      base.forEach((d) => { if (d.bal > 0) { const i = d.bal * d.r; interest += i; d.bal += i; } });
+      base.forEach((d) => { if (d.bal > 0) { const p = Math.min(d.pay, d.bal); d.bal -= p; left -= p; } });
+      order.forEach((d) => { if (d.bal > 0 && left > 0) { const p = Math.min(left, d.bal); d.bal -= p; left -= p; } });
+      base.forEach((d) => { if (d.bal <= 0.5 && !d.done) { d.bal = 0; d.done = m; } });
+    }
+    return { months: m, interest, order };
+  }
+  renderVals() {
+    const { mode, extra } = this.state;
+    const cop = (n) => '$ ' + (Math.round(n / 100) * 100).toLocaleString('es-CO');
+    const mes = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    const when = (k) => { const t = 10 + k; return mes[t % 12] + ' ' + (2026 + Math.floor(t / 12)); };
+    const res = this.simulate(mode, extra);
+    const other = this.simulate(mode === 'aval' ? 'bola' : 'aval', extra);
+    const none = this.simulate(mode, 0);
+    const diff = other.interest - res.interest;
+    const aval = mode === 'aval';
+    const on = { bg: '#FFFFFF', color: '#0F172A', shadow: '0 2px 8px rgba(15,23,42,.08)' };
+    const off = { bg: 'transparent', color: '#5B6478', shadow: 'none' };
+    const A = aval ? on : off, B = aval ? off : on;
+    return {
+      pickAval: () => this.setState({ mode: 'aval' }),
+      pickBola: () => this.setState({ mode: 'bola' }),
+      onExtra: (e) => this.setState({ extra: parseInt(e.target.value, 10) }),
+      avalBg: A.bg, avalColor: A.color, avalShadow: A.shadow,
+      bolaBg: B.bg, bolaColor: B.color, bolaShadow: B.shadow,
+      extra, extraTxt: cop(extra),
+      months: res.months, doneDate: 'Terminas en ' + when(res.months),
+      interest: cop(res.interest),
+      compareLabel: extra > 0 ? 'Ahorro por abonar' : (diff >= 0 ? 'vs. ' + (aval ? 'Bola de nieve' : 'Avalancha') : 'vs. ' + (aval ? 'Bola de nieve' : 'Avalancha')),
+      compare: extra > 0 ? cop(none.interest - res.interest) : (diff >= 0 ? cop(diff) + ' menos' : cop(-diff) + ' más'),
+      steps: res.order.map((d, i, arr) => ({
+        n: i + 1, name: d.name,
+        detail: cop(d.pay) + ' de cuota · ' + String(Math.round(d.ea * 1000) / 10).replace('.', ',') + '% EA',
+        when: when(d.done),
+        line: i === arr.length - 1 ? 'transparent' : '#E3E9FF',
+        border: i === arr.length - 1 ? 'none' : '1px solid #EEF1F6'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Movimientos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F5BFF;text-decoration:none}a:hover{color:#1E40D6}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.a{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}
+.g{transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) .35s both}
+.p{transition:transform .15s ease,background .25s ease,color .25s ease}.p:active{transform:scale(.95)}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.r{transform-origin:bottom;animation:rise .8s cubic-bezier(.2,.8,.2,1) .3s both}
+.sh{animation:sheet .5s cubic-bezier(.2,.9,.25,1) both}.fd{animation:fade .3s ease both}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F4F6FB; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F172A">
+  <div style="padding: 58px 20px 0; display: flex; flex-direction: column; gap: 14px">
+
+    <div class="a" style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800">Movimientos</h1>
+      <button class="p" onClick="{{openPicker}}" aria-haspopup="dialog" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 12px; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #0F172A"><span>{{periodLabel}}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+
+    <sc-if value="{{isPeriod}}" hint-placeholder-val="{{ true }}">
+    <label class="a d1" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 14px; background: #FFFFFF">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input aria-label="Buscar movimiento" placeholder="Buscar movimiento" style="all: unset; flex: 1; font-size: 15px; font-weight: 500; color: #0F172A">
+    </label>
+
+    <div class="a d1" role="tablist" aria-label="Filtro" style="display: flex; gap: 8px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+        <button role="tab" class="p" onClick="{{c.pick}}" style="all: unset; cursor: pointer; height: 38px; padding: 0 16px; border-radius: 99px; font-size: 14px; font-weight: 700; display: flex; align-items: center; background: {{c.bg}}; color: {{c.color}}">{{c.label}}</button>
+      </sc-for>
+    </div>
+
+    <div class="a d2" style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 14px; font-weight: 700">Gastos por categoría</span>
+        <span style="font-size: 13px; font-weight: 700">{{periodGastos}}</span>
+      </div>
+      <div style="height: 10px; border-radius: 99px; overflow: hidden; display: flex; gap: 2px">
+        <div class="g" style="width: 38%; background: #2F5BFF"></div>
+        <div class="g" style="width: 22%; background: #EA580C"></div>
+        <div class="g" style="width: 14%; background: #0D9488"></div>
+        <div class="g" style="width: 26%; background: #CBD5E1"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: #5B6478">
+        <span>● Vivienda 38%</span><span>● Comida 22%</span><span>● Transporte 14%</span><span>● Otros 26%</span>
+      </div>
+    </div>
+
+    <div class="a d3" style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; font-weight: 700; color: #5B6478; padding-left: 4px">{{g.title}}</span>
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 0 14px">
+            <sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: {{it.border}}">
+                <div style="width: 38px; height: 38px; border-radius: 13px; background: {{it.iconBg}}; display: flex; align-items: center; justify-content: center">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{it.iconColor}}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.icon}}"/></svg>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{it.name}}</span><span style="font-size: 12px; color: #5B6478">{{it.cat}}</span></div>
+                <span style="font-size: 15px; font-weight: 700; color: {{it.amountColor}}">{{it.amount}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+    <sc-if value="{{isYear}}" hint-placeholder-val="{{ false }}">
+      <div class="a d1" style="background: #2F5BFF; border-radius: 24px; padding: 16px 18px; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 40px -18px rgba(47,91,255,.7)">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 13px; font-weight: 500">Ahorro del año · {{yTasa}} de tus ingresos</span>
+          <span style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap">{{yAhorro}}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="background: rgba(255,255,255,.16); border-radius: 14px; padding: 8px 12px; display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 500">↑ Ingresos</span><span style="font-size: 15px; font-weight: 700">{{yIng}}</span></div>
+          <div style="background: rgba(255,255,255,.16); border-radius: 14px; padding: 8px 12px; display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 500">↓ Gastos</span><span style="font-size: 15px; font-weight: 700">{{yGas}}</span></div>
+        </div>
+      </div>
+
+      <div class="a d2" style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; font-weight: 700">Gastos por periodo</span><span style="font-size: 12px; color: #5B6478; font-weight: 500">Promedio {{yProm}}</span></div>
+        <div style="height: 46px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end">
+          <sc-for list="{{bars}}" as="br" hint-placeholder-count="12">
+            <div class="r" style="height: {{br.h}}; border-radius: 6px 6px 3px 3px; background: {{br.color}}"></div>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 10px; font-weight: 700; color: #5B6478">
+          <sc-for list="{{bars}}" as="br" hint-placeholder-count="12"><span>{{br.l}}</span></sc-for>
+        </div>
+      </div>
+
+      <div class="a d3" style="background: #FFFFFF; border-radius: 20px; padding: 8px 16px; display: flex; flex-direction: column">
+        <span style="font-size: 14px; font-weight: 700; padding: 4px 0 2px">Gastos del año por categoría</span>
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="7">
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 5px 0">
+            <div style="display: flex; align-items: baseline; gap: 8px"><span style="flex: 1; font-size: 13px; font-weight: 600">{{c.name}}</span><span style="font-size: 12px; color: #5B6478; font-weight: 600">{{c.pct}}</span><span style="min-width: 92px; text-align: right; font-size: 13px; font-weight: 700">{{c.amount}}</span></div>
+            <div style="height: 6px; border-radius: 99px; background: #EEF1F6; overflow: hidden"><div class="g" style="width: {{c.w}}; height: 6px; border-radius: 99px; background: {{c.color}}"></div></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 86px; background: rgba(255,255,255,.94); border-top: 1px solid #E6EAF2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 10px; box-sizing: border-box">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #64748B">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Inicio</a>
+    <a href="Movimientos.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #2F5BFF">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Movimientos</a>
+    <a href="NuevoMovimiento.dc.html" aria-label="Nuevo movimiento" class="p" style="justify-self: center; margin-top: -26px; width: 60px; height: 60px; border-radius: 22px; background: #2F5BFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 24px -10px rgba(47,91,255,.8)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a href="GastosFijos.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #64748B">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Fijos</a>
+    <a href="Deudas.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #64748B">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Deudas</a>
+  </nav>
+
+  <sc-if value="{{pickerOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="fd" onClick="{{closePicker}}" style="position: absolute; inset: 0; background: rgba(15,23,42,.4)"></div>
+    <div class="sh" role="dialog" aria-label="Elegir periodo" style="position: absolute; left: 0; right: 0; bottom: 0; top: 330px; box-sizing: border-box; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 10px 20px 30px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -10px 30px rgba(15,23,42,.15)">
+      <div style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #D5DBE6"></div>
+      <h2 style="margin: 0; font-size: 19px; font-weight: 800">Ver movimientos de…</h2>
+      <div role="tablist" style="background: #EEF1F6; border-radius: 14px; padding: 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px">
+        <button role="tab" class="p" onClick="{{tabPeriod}}" style="all: unset; cursor: pointer; text-align: center; height: 38px; line-height: 38px; border-radius: 11px; font-size: 14px; font-weight: 700; background: {{tpBg}}; color: {{tpColor}}">Mes financiero</button>
+        <button role="tab" class="p" onClick="{{tabYear}}" style="all: unset; cursor: pointer; text-align: center; height: 38px; line-height: 38px; border-radius: 11px; font-size: 14px; font-weight: 700; background: {{tyBg}}; color: {{tyColor}}">Año</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{options}}" as="o" hint-placeholder-count="5">
+          <button class="p" onClick="{{o.pick}}" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: {{o.bg}}">
+            <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700; color: #0F172A">{{o.label}}</span><span style="font-size: 12px; color: #5B6478">{{o.sub}}</span></span>
+            <sc-if value="{{o.badge}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 800; color: #1E40D6; background: #E3E9FF; padding: 3px 8px; border-radius: 99px">ACTUAL</span></sc-if>
+            <sc-if value="{{o.sel}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #5B6478; padding: 0 4px">Tu mes financiero va del día 20 al 19. Cámbialo en Ajustes.</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'todos', view: 'periodo', period: 0, year: 2026, pickerOpen: false, tab: 'periodo' };
+  }
+  renderVals() {
+    const IC = {
+      bag: 'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0',
+      up: 'M12 19V5M5 12l7-7 7 7',
+      car: 'M5 17h14M6 17v2M18 17v2M3 13l2-6h14l2 6v4H3zM7 13h.01M17 13h.01',
+      food: 'M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10'
+    };
+    const data = [
+      { g: 'Hoy', name: 'Mercado', cat: 'Comida', v: -186500, icon: 'bag' },
+      { g: 'Ayer', name: 'Proyecto Workana', cat: 'Ingreso extra', v: 520000, icon: 'up' },
+      { g: 'Ayer', name: 'Gasolina', cat: 'Transporte', v: -120000, icon: 'car' },
+      { g: '26 de noviembre', name: 'Salario', cat: 'Ingreso', v: 6280000, icon: 'up' },
+      { g: '26 de noviembre', name: 'Restaurante', cat: 'Comida', v: -84000, icon: 'food' }
+    ];
+    const f = this.state.filter;
+    const rows = data.filter((d) => f === 'todos' || (f === 'gastos' ? d.v < 0 : d.v > 0));
+    const titles = [...new Set(rows.map((r) => r.g))];
+    const groups = titles.map((t) => {
+      const its = rows.filter((r) => r.g === t);
+      return { title: t, items: its.map((r, i) => ({
+        name: r.name, cat: r.cat, icon: IC[r.icon],
+        amount: (r.v < 0 ? '− $ ' : '+ $ ') + Math.abs(r.v).toLocaleString('es-CO'),
+        amountColor: r.v < 0 ? '#0F172A' : '#15803D',
+        iconBg: r.v < 0 ? '#FFEDD5' : '#DCFCE7',
+        iconColor: r.v < 0 ? '#C2410C' : '#15803D',
+        border: i === its.length - 1 ? 'none' : '1px solid #EEF1F6'
+      })) };
+    });
+    const mk = (id, label) => ({ label, bg: f === id ? '#2F5BFF' : '#FFFFFF', color: f === id ? '#FFFFFF' : '#475569', pick: () => this.setState({ filter: id }) });
+    const cop = (n) => '$ ' + Math.round(n).toLocaleString('es-CO');
+    const st = this.state;
+    const periods = [['20 nov – 19 dic', 4350000], ['20 oct – 19 nov', 5120000], ['20 sep – 19 oct', 4870000], ['20 ago – 19 sep', 5460000], ['20 jul – 19 ago', 4610000]];
+    const years = { 2026: { ing: 78480000, gas: 59530000, m: [4.9, 5.3, 4.6, 5.1, 4.8, 5.6, 4.7, 4.61, 5.46, 4.87, 5.12, 4.35] }, 2025: { ing: 71200000, gas: 57900000, m: [4.6, 4.9, 4.7, 4.8, 5.0, 5.2, 4.5, 4.6, 4.9, 4.7, 5.0, 5.0] } };
+    const Y = years[st.year];
+    const max = Math.max.apply(null, Y.m);
+    const L = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    const catData = [['Vivienda', 16800000, '#2F5BFF'], ['Deudas (cuotas)', 14160000, '#EA580C'], ['Comida', 11250000, '#0D9488'], ['Transporte', 6900000, '#7C3AED'], ['Ocio', 3400000, '#BE185D'], ['Servicios', 3120000, '#0369A1'], ['Salud y otros', 3900000, '#64748B']];
+    const catTotal = catData.reduce((a, c) => a + c[1], 0);
+    const scale = Y.gas / catTotal;
+    const on = { bg: '#FFFFFF', color: '#0F172A' }, off = { bg: 'transparent', color: '#5B6478' };
+    const tp = st.tab === 'periodo' ? on : off, ty = st.tab === 'periodo' ? off : on;
+    const options = st.tab === 'periodo'
+      ? periods.map((p, i) => ({ label: p[0] + (i === 0 ? ' 2026' : ''), sub: 'Gastos ' + cop(p[1]), badge: i === 0, sel: st.view === 'periodo' && st.period === i, bg: st.view === 'periodo' && st.period === i ? '#EEF2FF' : 'transparent', pick: () => this.setState({ view: 'periodo', period: i, pickerOpen: false }) }))
+      : [2026, 2025].map((y) => ({ label: 'Año ' + y, sub: 'Ahorro ' + cop(years[y].ing - years[y].gas), badge: y === 2026, sel: st.view === 'anio' && st.year === y, bg: st.view === 'anio' && st.year === y ? '#EEF2FF' : 'transparent', pick: () => this.setState({ view: 'anio', year: y, pickerOpen: false }) }));
+    return {
+      groups, chips: [mk('todos', 'Todos'), mk('gastos', 'Gastos'), mk('ingresos', 'Ingresos')],
+      isPeriod: st.view === 'periodo', isYear: st.view === 'anio',
+      periodLabel: st.view === 'anio' ? 'Año ' + st.year : periods[st.period][0],
+      periodGastos: cop(periods[st.period][1]),
+      pickerOpen: st.pickerOpen, openPicker: () => this.setState({ pickerOpen: true, tab: st.view }), closePicker: () => this.setState({ pickerOpen: false }),
+      tabPeriod: () => this.setState({ tab: 'periodo' }), tabYear: () => this.setState({ tab: 'anio' }),
+      tpBg: tp.bg, tpColor: tp.color, tyBg: ty.bg, tyColor: ty.color, options,
+      yIng: cop(Y.ing), yGas: cop(Y.gas), yAhorro: cop(Y.ing - Y.gas), yTasa: Math.round((Y.ing - Y.gas) / Y.ing * 100) + '%',
+      yProm: cop(Y.gas / 12) + '/mes',
+      bars: Y.m.map((v, i) => ({ h: Math.round(v / max * 100) + '%', l: L[i], color: st.year === 2026 && i === 11 ? '#A3B6FF' : '#2F5BFF' })),
+      cats: catData.map((c) => ({ name: c[0], amount: cop(c[1] * scale), pct: Math.round(c[1] / catTotal * 100) + '%', w: Math.round(c[1] / catData[0][1] * 100) + '%', color: c[2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

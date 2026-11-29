@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Desbloqueo con Face ID</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFFFFF;text-decoration:none}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(.85);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+@keyframes scan{0%{top:14px}50%{top:94px}100%{top:14px}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.a{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}
+.ring{animation:pulse 2.2s cubic-bezier(.2,.8,.2,1) infinite}
+.sc{animation:scan 1.1s ease-in-out infinite}
+.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.3) both}
+.p{transition:transform .15s ease}.p:active{transform:scale(.95)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #2F5BFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: 120px 32px 48px">
+
+  <div class="a" style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+    <div style="width: 76px; height: 76px; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 40px -16px rgba(10,20,80,.6)">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v4h-4a2 2 0 0 0 0 4h4v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/></svg>
+    </div>
+    <span style="font-size: 26px; font-weight: 800; letter-spacing: -0.01em">MisFinanzas</span>
+    <span style="font-size: 15px; font-weight: 500">Tus finanzas, protegidas</span>
+  </div>
+
+  <div class="a d1" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px">
+    <button class="p" onClick="{{scan}}" aria-label="Desbloquear con Face ID" style="all: unset; cursor: pointer; position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center">
+      <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">
+        <span class="ring" style="position: absolute; inset: 0; border-radius: 40px; border: 2px solid rgba(255,255,255,.7)"></span>
+      </sc-if>
+      <span style="position: absolute; inset: 0; border-radius: 40px; background: rgba(255,255,255,.14)"></span>
+      <sc-if value="{{ok}}" hint-placeholder-val="{{ false }}">
+        <span class="pop" style="position: relative; width: 84px; height: 84px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+      </sc-if>
+      <sc-if value="{{notOk}}" hint-placeholder-val="{{ true }}">
+        <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M3 17v2a2 2 0 0 0 2 2h2"/><path d="M9 9v1M15 9v1M12 9v4h-1M9 16c1.6 1.1 4.4 1.1 6 0"/></svg>
+      </sc-if>
+      <sc-if value="{{scanning}}" hint-placeholder-val="{{ false }}">
+        <span class="sc" style="position: absolute; left: 22px; right: 22px; height: 3px; border-radius: 3px; background: #FFFFFF; box-shadow: 0 0 14px 3px rgba(255,255,255,.7)"></span>
+      </sc-if>
+    </button>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+      <span style="font-size: 20px; font-weight: 800">{{title}}</span>
+      <span style="font-size: 14px; font-weight: 500; max-width: 260px">{{subtitle}}</span>
+    </div>
+  </div>
+
+  <div class="a d2" style="width: 100%; display: flex; flex-direction: column; gap: 10px">
+    <sc-if value="{{ok}}" hint-placeholder-val="{{ false }}">
+      <a href="Main.dc.html" class="p pop" style="height: 56px; border-radius: 18px; background: #FFFFFF; color: #1E40D6; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center">Entrar</a>
+    </sc-if>
+    <button class="p" style="all: unset; cursor: pointer; height: 52px; border-radius: 18px; text-align: center; line-height: 52px; font-size: 15px; font-weight: 700; color: #FFFFFF; border: 1.5px solid rgba(255,255,255,.55); box-sizing: border-box">Usar código de acceso</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 'idle' };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const s = this.state.step;
+    const texts = {
+      idle: ['Mira tu iPhone', 'Toca el ícono para desbloquear con Face ID'],
+      scanning: ['Reconociendo…', 'Mantén el iPhone frente a tu cara'],
+      ok: ['¡Hola, Luis Carlos!', 'Listo, ya puedes entrar']
+    };
+    return {
+      idle: s === 'idle', scanning: s === 'scanning', ok: s === 'ok', notOk: s !== 'ok',
+      title: texts[s][0], subtitle: texts[s][1],
+      scan: () => {
+        if (s === 'ok') { this.setState({ step: 'idle' }); return; }
+        this.setState({ step: 'scanning' });
+        clearTimeout(this.t);
+        this.t = setTimeout(() => this.setState({ step: 'ok' }), 1600);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

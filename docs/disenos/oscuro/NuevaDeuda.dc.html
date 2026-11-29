@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nueva deuda (oscuro)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8EA6FF;text-decoration:none}a:hover{color:#B9C8FF}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sh{animation:sheet .55s cubic-bezier(.2,.9,.25,1) both}
+.fd{animation:fade .4s ease both}
+.p{transition:transform .15s ease,background .25s ease,color .25s ease}.p:active{transform:scale(.95)}
+.f{transition:box-shadow .2s ease}.f:focus-within{box-shadow:0 0 0 2px #2F5BFF}
+.v{transition:color .3s ease}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B1020; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #F1F5F9">
+  <div class="fd" style="position: absolute; inset: 0; background: rgba(0,0,0,.6)"></div>
+
+  <div class="sh" style="position: absolute; left: 0; right: 0; bottom: 0; top: 52px; background: #151B2E; border-radius: 32px 32px 0 0; padding: 10px 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 13px">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #3B4560"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 20px; font-weight: 800">Nueva deuda</h1>
+      <a href="DeudasOscuro.dc.html" aria-label="Cerrar" class="p" style="width: 40px; height: 40px; border-radius: 50%; background: #232B42; display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </a>
+    </div>
+
+    <button class="p" onClick="{{openPicker}}" aria-haspopup="dialog" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; background: #0B1020; border-radius: 14px; padding: 9px 14px">
+      <span style="width: 34px; height: 34px; border-radius: 11px; background: {{selColor}}; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{selInitial}}</span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 11px; color: #94A3B8; font-weight: 600">Tipo de deuda</span><span style="font-size: 15px; font-weight: 700; color: #F1F5F9">{{type}}</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B97AD" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+
+    <label class="f" style="display: flex; flex-direction: column; gap: 2px; background: #0B1020; border-radius: 14px; padding: 9px 14px">
+      <span style="font-size: 11px; color: #94A3B8; font-weight: 600">Nombre de la deuda</span>
+      <input value="{{name}}" onInput="{{onName}}" placeholder="Ej: Celular, Computador, Tarjeta Visa" style="all: unset; font-size: 15px; font-weight: 600; color: #F1F5F9">
+    </label>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <label class="f" style="display: flex; flex-direction: column; gap: 2px; background: #0B1020; border-radius: 14px; padding: 9px 14px">
+        <span style="font-size: 11px; color: #94A3B8; font-weight: 600">Saldo actual</span>
+        <input inputmode="numeric" value="{{saldoTxt}}" onInput="{{onSaldo}}" style="all: unset; font-size: 15px; font-weight: 700; color: #F1F5F9; min-width: 0">
+      </label>
+      <label class="f" style="display: flex; flex-direction: column; gap: 2px; background: #0B1020; border-radius: 14px; padding: 9px 14px">
+        <span style="font-size: 11px; color: #94A3B8; font-weight: 600">Cuota mensual</span>
+        <input inputmode="numeric" value="{{cuotaTxt}}" onInput="{{onCuota}}" style="all: unset; font-size: 15px; font-weight: 700; color: #F1F5F9; min-width: 0">
+      </label>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div class="f" style="display: flex; flex-direction: column; gap: 4px; background: #0B1020; border-radius: 14px; padding: 9px 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <label for="tasa" style="font-size: 11px; color: #94A3B8; font-weight: 600">Tasa de interés</label>
+          <div style="display: flex; background: #232B42; border-radius: 8px; padding: 2px">
+            <button class="p" onClick="{{pickEA}}" style="all: unset; cursor: pointer; padding: 1px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; background: {{eaBg}}; color: {{eaColor}}">EA</button>
+            <button class="p" onClick="{{pickMV}}" style="all: unset; cursor: pointer; padding: 1px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; background: {{mvBg}}; color: {{mvColor}}">MV</button>
+          </div>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 2px">
+          <input id="tasa" inputmode="decimal" value="{{tasa}}" onInput="{{onTasa}}" style="all: unset; width: 70px; font-size: 15px; font-weight: 700; color: #F1F5F9">
+          <span style="font-size: 15px; font-weight: 700">%</span>
+        </div>
+      </div>
+      <label class="f" style="display: flex; flex-direction: column; gap: 2px; background: #0B1020; border-radius: 14px; padding: 9px 14px">
+        <span style="font-size: 11px; color: #94A3B8; font-weight: 600">Día de pago</span>
+        <input inputmode="numeric" value="{{dia}}" onInput="{{onDia}}" style="all: unset; font-size: 15px; font-weight: 700; color: #F1F5F9">
+      </label>
+    </div>
+
+    <div style="background: #1A2350; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 700; color: #A5B8FF">Así se ve esta deuda</span>
+      <sc-if value="{{ok}}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 11px; color: #94A3B8">Interés del mes</span><span class="v" style="font-size: 15px; font-weight: 800; color: #FB923C">{{interes}}</span><span style="font-size: 11px; color: #94A3B8">{{mensual}} mensual</span></div>
+          <div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 11px; color: #94A3B8">Abono a capital</span><span style="font-size: 15px; font-weight: 800">{{capital}}</span><span style="font-size: 11px; color: #94A3B8">{{capPct}} de la cuota</span></div>
+          <div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 11px; color: #94A3B8">Terminas en</span><span style="font-size: 15px; font-weight: 800; color: #4ADE80">{{meses}}</span><span style="font-size: 11px; color: #94A3B8">{{fin}}</span></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{bad}}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 13px; font-weight: 600; color: #FDBA74">La cuota no alcanza a cubrir los intereses del mes ({{interes}}). Revisa el valor.</span>
+      </sc-if>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px">
+      <div style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Recordarme el pago</span><span style="font-size: 12px; color: #94A3B8">3 días antes del día {{dia}}</span></div>
+      <button role="switch" aria-checked="{{remind}}" aria-label="Recordarme el pago" onClick="{{toggleRemind}}" style="all: unset; cursor: pointer; width: 52px; height: 32px; border-radius: 99px; background: {{swBg}}; position: relative; transition: background .25s ease">
+        <span style="position: absolute; top: 3px; left: {{knob}}; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 6px rgba(15,23,42,.25); transition: left .25s cubic-bezier(.2,.8,.2,1)"></span>
+      </button>
+    </div>
+
+    <a href="DeudasOscuro.dc.html" class="p" style="height: 56px; border-radius: 18px; background: #2F5BFF; color: #FFFFFF; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 28px -14px rgba(47,91,255,.9)">Guardar deuda</a>
+  </div>
+  <sc-if value="{{pickerOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="fd" onClick="{{closePicker}}" style="position: absolute; inset: 0; background: rgba(15,23,42,.35)"></div>
+    <div class="sh" role="dialog" aria-label="Elegir tipo de deuda" style="position: absolute; left: 0; right: 0; bottom: 0; top: 118px; background: #151B2E; border-radius: 32px 32px 0 0; padding: 10px 20px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -10px 30px rgba(15,23,42,.15)">
+      <div style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #3B4560"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h2 style="margin: 0; font-size: 19px; font-weight: 800">Tipo de deuda</h2>
+        <button class="p" onClick="{{closePicker}}" style="all: unset; cursor: pointer; font-size: 15px; font-weight: 700; color: #8EA6FF; padding: 8px 4px">Listo</button>
+      </div>
+      <label class="f" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 14px; background: #0B1020">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B97AD" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input aria-label="Buscar o crear tipo" placeholder="Buscar o crear un tipo" value="{{q}}" onInput="{{onQ}}" style="all: unset; flex: 1; font-size: 15px; font-weight: 500; color: #F1F5F9">
+      </label>
+      <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px">
+        <sc-if value="{{canCreate}}" hint-placeholder-val="{{ false }}">
+          <button class="p" onClick="{{create}}" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #1A2350">
+            <span style="width: 34px; height: 34px; border-radius: 11px; background: #2F5BFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span style="flex: 1; font-size: 15px; font-weight: 700; color: #A5B8FF">Crear tipo “{{q}}”</span>
+          </button>
+        </sc-if>
+        <sc-for list="{{sections}}" as="sec" hint-placeholder-count="2">
+          <span style="font-size: 12px; font-weight: 700; color: #94A3B8; padding: 8px 4px 2px">{{sec.title}}</span>
+          <sc-for list="{{sec.items}}" as="t" hint-placeholder-count="3">
+            <button class="p" onClick="{{t.pick}}" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; background: {{t.bg}}">
+              <span style="width: 34px; height: 34px; border-radius: 11px; background: {{t.color}}; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{t.initial}}</span>
+              <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600; color: #F1F5F9">{{t.name}}</span><span style="font-size: 12px; color: #94A3B8">{{t.uses}}</span></span>
+              <sc-if value="{{t.sel}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></sc-if>
+            </button>
+          </sc-for>
+        </sc-for>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13px; color: #94A3B8; padding: 8px 4px">No hay más coincidencias.</span>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pickerOpen: false, q: '', types: [
+      { name: 'Tarjeta de crédito', uses: 3, color: '#2F5BFF' },
+      { name: 'Compra a cuotas', uses: 2, color: '#EA580C' },
+      { name: 'Libre inversión', uses: 1, color: '#0D9488' },
+      { name: 'Crédito de vehículo', uses: 0, color: '#7C3AED' },
+      { name: 'Crédito de vivienda', uses: 0, color: '#0369A1' },
+      { name: 'Préstamo personal', uses: 0, color: '#BE185D' },
+      { name: 'Otro', uses: 0, color: '#8B97AD' }
+    ], name: 'Carro', type: 'Crédito de vehículo', saldo: 25000000, cuota: 780000, tasa: '14,5', mode: 'EA', dia: '10', remind: true };
+  }
+  pickType(x) {
+    this.setState(x === 'Préstamo personal' ? { type: x, tasa: '0', pickerOpen: false } : { type: x, pickerOpen: false });
+  }
+  renderVals() {
+    const st = this.state;
+    const fmt = (n) => '$ ' + Math.round(n).toLocaleString('es-CO');
+    const digits = (e) => parseInt(String(e.target.value).replace(/\D/g, '') || '0', 10);
+    const t = parseFloat(String(st.tasa).replace(',', '.')) / 100 || 0;
+    const r = st.mode === 'EA' ? Math.pow(1 + t, 1 / 12) - 1 : t;
+    const interes = st.saldo * r;
+    const capital = st.cuota - interes;
+    let n = 0;
+    if (capital > 0 && st.saldo > 0) n = r > 0 ? Math.ceil(-Math.log(1 - r * st.saldo / st.cuota) / Math.log(1 + r)) : Math.ceil(st.saldo / st.cuota);
+    const mes = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    const k = 10 + n;
+    const on = { bg: '#2A3350', color: '#F1F5F9' }, off = { bg: 'transparent', color: '#94A3B8' };
+    const E = st.mode === 'EA' ? on : off, M = st.mode === 'EA' ? off : on;
+    const norm = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const q = norm(st.q);
+    const hit = st.types.filter((x) => !q || norm(x.name).includes(q));
+    const mkItem = (x) => ({ name: x.name, initial: x.name.charAt(0).toUpperCase(), color: x.color, uses: x.uses ? x.uses + (x.uses === 1 ? ' deuda' : ' deudas') : 'Sin deudas aún', sel: x.name === st.type, bg: x.name === st.type ? '#1A2350' : 'transparent', pick: () => this.pickType(x.name) });
+    const used = hit.filter((x) => x.uses > 0).sort((a, b) => b.uses - a.uses);
+    const rest = hit.filter((x) => !x.uses);
+    const sections = q ? [{ title: 'Resultados', items: hit.map(mkItem) }].filter((g) => g.items.length) : [{ title: 'Más usados', items: used.map(mkItem) }, { title: 'Todos', items: rest.map(mkItem) }].filter((g) => g.items.length);
+    const selT = st.types.find((x) => x.name === st.type) || st.types[0];
+    return {
+      name: st.name, onName: (e) => this.setState({ name: e.target.value }),
+      type: st.type, selColor: selT.color, selInitial: st.type.charAt(0).toUpperCase(),
+      pickerOpen: st.pickerOpen, openPicker: () => this.setState({ pickerOpen: true, q: '' }), closePicker: () => this.setState({ pickerOpen: false }),
+      q: st.q, onQ: (e) => this.setState({ q: e.target.value }),
+      sections, empty: !!q && hit.length === 0 && false,
+      canCreate: !!q && !st.types.some((x) => norm(x.name) === q),
+      create: () => { const nm = st.q.trim().charAt(0).toUpperCase() + st.q.trim().slice(1); const pal = ['#B45309', '#0F766E', '#4338CA', '#A21CAF', '#047857']; this.setState({ types: st.types.concat({ name: nm, uses: 0, color: pal[st.types.length % pal.length] }), type: nm, pickerOpen: false, q: '' }); },
+      saldoTxt: fmt(st.saldo), onSaldo: (e) => this.setState({ saldo: digits(e) }),
+      cuotaTxt: fmt(st.cuota), onCuota: (e) => this.setState({ cuota: digits(e) }),
+      tasa: st.tasa, onTasa: (e) => this.setState({ tasa: e.target.value.replace(/[^0-9.,]/g, '') }),
+      pickEA: () => this.setState({ mode: 'EA' }), pickMV: () => this.setState({ mode: 'MV' }),
+      eaBg: E.bg, eaColor: E.color, mvBg: M.bg, mvColor: M.color,
+      dia: st.dia, onDia: (e) => this.setState({ dia: String(Math.min(31, digits(e)) || '') }),
+      ok: capital > 0, bad: capital <= 0 && st.cuota > 0,
+      interes: fmt(interes), mensual: (r * 100).toFixed(2).replace('.', ',') + '%',
+      capital: fmt(Math.max(0, capital)), capPct: st.cuota ? Math.round(Math.max(0, capital) / st.cuota * 100) + '%' : '0%',
+      meses: n + ' meses', fin: mes[k % 12] + ' ' + (2026 + Math.floor(k / 12)),
+      remind: st.remind, toggleRemind: () => this.setState({ remind: !st.remind }),
+      swBg: st.remind ? '#16A34A' : '#94A3B8', knob: st.remind ? '23px' : '3px'
+    };
+  }
+}
+</script>
+</body>
+</html>

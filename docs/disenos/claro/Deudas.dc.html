@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Deudas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F5BFF;text-decoration:none}a:hover{color:#1E40D6}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.a{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}
+.g{transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) .35s both}
+.p{transition:transform .18s ease}.p:active{transform:scale(.96)}
+.seg{transition:background .3s ease,color .3s ease,box-shadow .3s ease}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F4F6FB; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F172A">
+  <div style="padding: 54px 20px 0; display: flex; flex-direction: column; gap: 14px">
+
+    <div class="a" style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800">Deudas</h1>
+      <a href="NuevaDeuda.dc.html" class="p" aria-label="Agregar deuda" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </a>
+    </div>
+
+    <div class="a d1" style="background: #0F172A; border-radius: 26px; padding: 18px 20px; color: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 500; color: #CBD5E1">Intereses que pagas este mes</span>
+        <span style="font-size: 34px; font-weight: 800; letter-spacing: -0.02em; color: #FDBA74">$ 187.400</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CBD5E1">Total adeudado</span><span style="font-size: 16px; font-weight: 700">$ 12.430.000</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CBD5E1">Cuotas del mes</span><span style="font-size: 16px; font-weight: 700">$ 1.180.000</span></div>
+      </div>
+    </div>
+
+    <div class="a d2" style="display: flex; flex-direction: column; gap: 8px">
+      <div role="tablist" aria-label="Estrategia de pago" style="background: #E6EAF2; border-radius: 14px; padding: 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px">
+        <button role="tab" class="seg" onClick="{{pickAval}}" style="all: unset; cursor: pointer; text-align: center; height: 38px; line-height: 38px; border-radius: 11px; font-size: 14px; font-weight: 700; background: {{avalBg}}; color: {{avalColor}}; box-shadow: {{avalShadow}}">Avalancha</button>
+        <button role="tab" class="seg" onClick="{{pickBola}}" style="all: unset; cursor: pointer; text-align: center; height: 38px; line-height: 38px; border-radius: 11px; font-size: 14px; font-weight: 700; background: {{bolaBg}}; color: {{bolaColor}}; box-shadow: {{bolaShadow}}">Bola de nieve</button>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 0 4px">
+        <span style="font-size: 12px; color: #5B6478; font-weight: 500">{{hint}}</span>
+        <a href="BolaDeNieve.dc.html" style="font-size: 12px; font-weight: 700; white-space: nowrap">Ver plan →</a>
+      </div>
+    </div>
+
+    <div class="a d3" style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{debts}}" as="d" hint-placeholder-count="3">
+        <a href="DetalleDeuda.dc.html" class="p" style="color: #0F172A; background: #FFFFFF; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border: {{d.ring}}; transition: border-color .3s ease">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <div style="display: flex; align-items: center; gap: 8px; min-width: 0">
+              <div style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 15px; font-weight: 700">{{d.name}}</span><span style="font-size: 11px; font-weight: 600; color: #5B6478">{{d.tipo}}</span></div>
+              <sc-if value="{{d.first}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 10px; font-weight: 800; color: #1E40D6; background: #E3E9FF; padding: 3px 7px; border-radius: 99px; white-space: nowrap">PAGA PRIMERO</span>
+              </sc-if>
+            </div>
+            <span style="font-size: 15px; font-weight: 800; white-space: nowrap">{{d.saldo}}</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+            <div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 11px; color: #5B6478">Tasa</span><span style="font-size: 13px; font-weight: 700">{{d.ea}} EA</span><span style="font-size: 11px; color: #5B6478">{{d.mv}} mes</span></div>
+            <div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 11px; color: #5B6478">Interés del mes</span><span style="font-size: 13px; font-weight: 700; color: #C2410C">{{d.interes}}</span><span style="font-size: 11px; color: #5B6478">de {{d.cuota}}</span></div>
+            <div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 11px; color: #5B6478">Terminas en</span><span style="font-size: 13px; font-weight: 700">{{d.meses}}</span></div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 86px; background: rgba(255,255,255,.94); border-top: 1px solid #E6EAF2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 10px; box-sizing: border-box">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #64748B">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Inicio</a>
+    <a href="Movimientos.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #64748B">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Movimientos</a>
+    <a href="NuevoMovimiento.dc.html" aria-label="Nuevo movimiento" class="p" style="justify-self: center; margin-top: -26px; width: 60px; height: 60px; border-radius: 22px; background: #2F5BFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 24px -10px rgba(47,91,255,.8)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a href="GastosFijos.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #64748B">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Fijos</a>
+    <a href="Deudas.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #2F5BFF">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Deudas</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'aval' };
+  }
+  renderVals() {
+    const debts = [
+      { name: 'Tarjeta Visa', tipo: 'Tarjeta de crédito', saldo: 3200000, ea: 28.5, mv: '2,11%', interes: '$ 67.500', cuota: '$ 620.000', meses: '6 meses', pct: '11%' },
+      { name: 'Préstamo del banco', tipo: 'Libre inversión', saldo: 8400000, ea: 17.2, mv: '1,33%', interes: '$ 111.700', cuota: '$ 380.000', meses: '27 meses', pct: '29%' },
+      { name: 'Celular', tipo: 'Compra a cuotas', saldo: 830000, ea: 12.6, mv: '0,99%', interes: '$ 8.200', cuota: '$ 180.000', meses: '5 meses', pct: '5%' }
+    ];
+    const aval = this.state.mode === 'aval';
+    const sorted = debts.slice().sort((a, b) => aval ? b.ea - a.ea : a.saldo - b.saldo);
+    const on = { bg: '#FFFFFF', color: '#0F172A', shadow: '0 2px 8px rgba(15,23,42,.08)' };
+    const off = { bg: 'transparent', color: '#5B6478', shadow: 'none' };
+    const a = aval ? on : off, b = aval ? off : on;
+    return {
+      pickAval: () => this.setState({ mode: 'aval' }),
+      pickBola: () => this.setState({ mode: 'bola' }),
+      avalBg: a.bg, avalColor: a.color, avalShadow: a.shadow,
+      bolaBg: b.bg, bolaColor: b.color, bolaShadow: b.shadow,
+      hint: aval ? 'Primero la de mayor tasa: es la que más intereses te cobra.' : 'Primero la de menor saldo: la terminas rápido y ganas impulso.',
+      debts: sorted.map((d, i) => ({
+        ...d,
+        saldo: '$ ' + d.saldo.toLocaleString('es-CO'),
+        ea: String(d.ea).replace('.', ',') + '%',
+        first: i === 0,
+        ring: i === 0 ? '2px solid #2F5BFF' : '2px solid transparent'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

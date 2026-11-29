@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Gastos fijos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F5BFF;text-decoration:none}a:hover{color:#1E40D6}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.a{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.14s}
+.g{transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) .35s both}
+.p{transition:transform .18s ease}.p:active{transform:scale(.94)}
+.t{transition:all .3s cubic-bezier(.2,.8,.2,1)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F4F6FB; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F172A">
+  <div style="padding: 58px 20px 0; display: flex; flex-direction: column; gap: 18px">
+
+    <div class="a" style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800">Fijos</h1>
+      <a href="NuevoFijo.dc.html" class="p" aria-label="{{addLabel}}" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </a>
+    </div>
+
+    <div class="a" role="tablist" aria-label="Tipo de fijo" style="background: #E6EAF2; border-radius: 14px; padding: 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px">
+      <button role="tab" class="p" onClick="{{pickGastos}}" style="all: unset; cursor: pointer; text-align: center; height: 38px; line-height: 38px; border-radius: 11px; font-size: 14px; font-weight: 700; background: {{gBg}}; color: {{gColor}}; box-shadow: {{gShadow}}; transition: background .3s ease, color .3s ease">Gastos</button>
+      <button role="tab" class="p" onClick="{{pickIngresos}}" style="all: unset; cursor: pointer; text-align: center; height: 38px; line-height: 38px; border-radius: 11px; font-size: 14px; font-weight: 700; background: {{iBg}}; color: {{iColor}}; box-shadow: {{iShadow}}; transition: background .3s ease, color .3s ease">Ingresos</button>
+    </div>
+
+    <div class="a d1" style="background: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 13px; color: #5B6478; font-weight: 500">{{sumLabel}}</span>
+          <span style="font-size: 26px; font-weight: 800">{{sumTotal}}</span>
+        </div>
+        <span style="font-size: 13px; color: #5B6478; font-weight: 500; padding-bottom: 4px">{{sumRight}}</span>
+      </div>
+      <div style="height: 12px; border-radius: 99px; background: #E3E9FF; overflow: hidden">
+        <div class="g" style="width: {{barPct}}; height: 12px; border-radius: 99px; background: {{barColor}}; transition: width .6s cubic-bezier(.2,.8,.2,1), background .3s ease"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600">
+        <span style="color: {{leftColor}}">{{leftTxt}}</span>
+        <span style="color: #15803D">{{rightTxt}}</span>
+      </div>
+    </div>
+
+    <div class="a d2" style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">Este mes</h2>
+        <span style="font-size: 13px; color: #5B6478; font-weight: 500">{{hintTxt}}</span>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 22px; padding: 2px 14px">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: {{it.border}}">
+            <button class="p t" onClick="{{it.togglePaid}}" aria-label="{{it.checkLabel}}" style="all: unset; cursor: pointer; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: {{it.checkBorder}}; background: {{it.checkBg}}; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </button>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span class="t" style="font-size: 14px; font-weight: 600; color: {{it.nameColor}}; text-decoration: {{it.strike}}">{{it.name}}</span>
+              <span class="t" style="font-size: 12px; font-weight: 600; color: {{it.statusColor}}">{{it.status}}</span>
+            </div>
+            <span class="t" style="font-size: 15px; font-weight: 700; color: {{it.nameColor}}">{{it.amount}}</span>
+            <button class="p t" onClick="{{it.toggleBell}}" aria-label="Recordatorio" style="all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 12px; background: {{it.bellBg}}; display: flex; align-items: center; justify-content: center">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{it.bellColor}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 86px; background: rgba(255,255,255,.94); border-top: 1px solid #E6EAF2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 10px; box-sizing: border-box">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #64748B">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Inicio</a>
+    <a href="Movimientos.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #64748B">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Movimientos</a>
+    <a href="NuevoMovimiento.dc.html" aria-label="Nuevo movimiento" class="p" style="justify-self: center; margin-top: -26px; width: 60px; height: 60px; border-radius: 22px; background: #2F5BFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 24px -10px rgba(47,91,255,.8)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a href="GastosFijos.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #2F5BFF">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Fijos</a>
+    <a href="Deudas.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #64748B">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Deudas</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'gastos', gastos: [
+      { id: 1, name: 'Arriendo', amount: 1400000, day: 'Día 1 · En 3 días', soon: true, paid: false, bell: true },
+      { id: 2, name: 'Internet hogar', amount: 95000, day: 'Día 5 · En 6 días', soon: false, paid: false, bell: true },
+      { id: 3, name: 'Cuota tarjeta Visa', amount: 620000, day: 'Día 8 · En 9 días', soon: false, paid: false, bell: true },
+      { id: 4, name: 'Plan celular', amount: 65000, day: 'Día 12 · En 13 días', soon: false, paid: false, bell: false },
+      { id: 5, name: 'Seguro del carro', amount: 210000, day: 'Día 15 · En 16 días', soon: false, paid: false, bell: true },
+      { id: 6, name: 'Servicios públicos', amount: 260000, day: 'Día 20', soon: false, paid: true, bell: false }
+    ], ingresos: [
+      { id: 11, name: 'Salario', amount: 6280000, day: 'Día 20', soon: false, paid: true, bell: true },
+      { id: 12, name: 'Arriendo del apartaestudio', amount: 900000, day: 'Día 5 · En 6 días', soon: false, paid: false, bell: true }
+    ] };
+  }
+  fmt(n) { return '$ ' + n.toLocaleString('es-CO'); }
+  update(list, id, key) {
+    this.setState({ [list]: this.state[list].map((x) => x.id === id ? { ...x, [key]: !x[key] } : x) });
+  }
+  renderVals() {
+    const ing = this.state.tab === 'ingresos';
+    const key = ing ? 'ingresos' : 'gastos';
+    const list = this.state[key];
+    const total = list.reduce((s, x) => s + x.amount, 0);
+    const done = list.filter((x) => x.paid).reduce((s, x) => s + x.amount, 0);
+    const ingTotal = this.state.ingresos.reduce((s, x) => s + x.amount, 0);
+    const on = { bg: '#FFFFFF', color: '#0F172A', shadow: '0 2px 8px rgba(15,23,42,.08)' };
+    const off = { bg: 'transparent', color: '#5B6478', shadow: 'none' };
+    const G = ing ? off : on, I = ing ? on : off;
+    const pct = ing ? Math.round(done / total * 100) : Math.round(total / ingTotal * 100);
+    return {
+      pickGastos: () => this.setState({ tab: 'gastos' }),
+      pickIngresos: () => this.setState({ tab: 'ingresos' }),
+      gBg: G.bg, gColor: G.color, gShadow: G.shadow, iBg: I.bg, iColor: I.color, iShadow: I.shadow,
+      addLabel: ing ? 'Agregar ingreso fijo' : 'Agregar gasto fijo',
+      sumLabel: ing ? 'Ingresos fijos del mes' : 'Comprometido este mes',
+      sumTotal: this.fmt(total),
+      sumRight: ing ? '+ ingresos variables' : 'de ' + this.fmt(ingTotal),
+      barPct: pct + '%', barColor: ing ? '#16A34A' : '#2F5BFF',
+      leftTxt: ing ? 'Recibido ' + pct + '%' : pct + '% de tus ingresos fijos',
+      leftColor: ing ? '#15803D' : '#2F5BFF',
+      rightTxt: ing ? 'Recibido: ' + this.fmt(done) : 'Pagado: ' + this.fmt(done),
+      hintTxt: ing ? 'Toca ✓ cuando lo recibas' : 'Toca ✓ para marcar como pagado',
+      items: list.map((x, i) => ({
+        name: x.name,
+        amount: (ing ? '+ ' : '') + this.fmt(x.amount),
+        status: x.paid ? (ing ? 'Recibido' : 'Pagado') : x.day,
+        statusColor: x.paid ? '#15803D' : (x.soon ? (ing ? '#15803D' : '#C2410C') : '#5B6478'),
+        nameColor: x.paid ? '#64748B' : (ing ? '#15803D' : '#0F172A'),
+        strike: x.paid && !ing ? 'line-through' : 'none',
+        checkBg: x.paid ? '#16A34A' : '#FFFFFF',
+        checkBorder: x.paid ? '2px solid #16A34A' : '2px solid #CBD5E1',
+        checkLabel: ing ? 'Marcar como recibido' : 'Marcar como pagado',
+        bellBg: x.bell ? '#E3E9FF' : '#F1F5F9',
+        bellColor: x.bell ? '#2F5BFF' : '#94A3B8',
+        border: i === list.length - 1 ? 'none' : '1px solid #EEF1F6',
+        togglePaid: () => this.update(key, x.id, 'paid'),
+        toggleBell: () => this.update(key, x.id, 'bell')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

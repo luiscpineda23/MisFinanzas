@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio (oscuro)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8EA6FF;text-decoration:none}a:hover{color:#B9C8FF}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.a{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}.d4{animation-delay:.3s}
+.g{transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) .45s both}
+.p{transition:transform .18s ease}.p:active{transform:scale(.96)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B1020; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #F1F5F9">
+  <div style="padding: 58px 20px 0; display: flex; flex-direction: column; gap: 18px">
+
+    <div class="a" style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; color: #94A3B8">Hola, Luis Carlos</span>
+        <button class="p" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 800">20 nov – 19 dic
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1F5F9" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+      <a href="PerfilOscuro.dc.html" class="p" aria-label="Perfil y ajustes" style="width: 44px; height: 44px; border-radius: 50%; background: #1E2A55; color: #8EA6FF; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">LC</a>
+    </div>
+
+    <div class="a d1" style="background: {{accent}}; border-radius: 26px; padding: 20px; color: #FFFFFF; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 18px 40px -18px rgba(47,91,255,.7)">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 14px; font-weight: 500">Balance del periodo</span>
+        <span style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em">$ 2.450.000</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="background: rgba(255,255,255,.16); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 12px; font-weight: 500">↑ Ingresos</span>
+          <span style="font-size: 16px; font-weight: 700">$ 6.800.000</span>
+        </div>
+        <div style="background: rgba(255,255,255,.16); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 12px; font-weight: 500">↓ Gastos</span>
+          <span style="font-size: 16px; font-weight: 700">$ 4.350.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="a d2" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">Próximos pagos</h2>
+        <a href="GastosFijosOscuro.dc.html" style="font-size: 14px; font-weight: 600">Ver todos</a>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <div class="p" style="flex: 0 0 132px; background: #151B2E; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: #FDBA74; background: #3A2412; padding: 3px 8px; border-radius: 99px">En 3 días</span>
+          <span style="font-size: 14px; font-weight: 600">Arriendo</span>
+          <span style="font-size: 15px; font-weight: 800">$ 1.400.000</span>
+        </div>
+        <div class="p" style="flex: 0 0 132px; background: #151B2E; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: #CBD5E1; background: #232B42; padding: 3px 8px; border-radius: 99px">En 6 días</span>
+          <span style="font-size: 14px; font-weight: 600">Internet</span>
+          <span style="font-size: 15px; font-weight: 800">$ 95.000</span>
+        </div>
+        <div class="p" style="flex: 0 0 132px; background: #151B2E; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: #CBD5E1; background: #232B42; padding: 3px 8px; border-radius: 99px">En 9 días</span>
+          <span style="font-size: 14px; font-weight: 600">Tarjeta Visa</span>
+          <span style="font-size: 15px; font-weight: 800">$ 620.000</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="DeudasOscuro.dc.html" class="a d3 p" style="background: #151B2E; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; color: #F1F5F9">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 13px; color: #94A3B8; font-weight: 500">Intereses de tus deudas este mes</span>
+          <span style="font-size: 24px; font-weight: 800">$ 187.400</span>
+        </div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B7894" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </div>
+      <div style="height: 10px; border-radius: 99px; background: #1E2A55; overflow: hidden; display: flex">
+        <div class="g" style="width: 84%; background: {{accent}}"></div>
+        <div class="g" style="width: 16%; background: #EA580C"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #94A3B8; font-weight: 500">
+        <span>Abono a capital 84%</span>
+        <span style="color: #FDBA74; font-weight: 700">Intereses 16%</span>
+      </div>
+    </a>
+
+    <div class="a d4" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 700">Últimos movimientos</h2>
+      <div style="background: #151B2E; border-radius: 20px; padding: 4px 14px">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0">
+          <div style="width: 40px; height: 40px; border-radius: 14px; background: #3A2412; display: flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Mercado</span><span style="font-size: 12px; color: #94A3B8">Hoy · Comida</span></div>
+          <span style="font-size: 15px; font-weight: 700">− $ 186.500</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 86px; background: rgba(17,22,38,.94); border-top: 1px solid #232B42; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 10px; box-sizing: border-box">
+    <a href="MainOscuro.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: {{accent}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Inicio</a>
+    <a href="MovimientosOscuro.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #8B97AD">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Movimientos</a>
+    <a href="NuevoMovimientoOscuro.dc.html" aria-label="Nuevo movimiento" class="p" style="justify-self: center; margin-top: -26px; width: 60px; height: 60px; border-radius: 22px; background: {{accent}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 24px -10px rgba(47,91,255,.8)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a href="GastosFijosOscuro.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #8B97AD">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Fijos</a>
+    <a href="DeudasOscuro.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #8B97AD">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Deudas</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F5BFF","options":["#2F5BFF","#0F766E","#6D28D9","#F1F5F9"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#2F5BFF' };
+  }
+}
+</script>
+</body>
+</html>
