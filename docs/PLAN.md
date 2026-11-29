@@ -30,11 +30,13 @@ Reglas:
 - [x] Bloqueo con Face ID y alternativa del código (SEG-01 a SEG-03); se vuelve a bloquear al pasar a segundo plano. Apariencia claro/oscuro/automática aplicada desde `Ajustes` (AJU-04).
 
 ## Fase 3 — Movimientos
-- [ ] Componentes: tarjeta, fila de lista, chip, selector segmentado, hoja inferior, teclado numérico (UX-01)
-- [ ] Hoja Nuevo movimiento (MOV-01 a MOV-03)
-- [ ] Lista agrupada, filtros y buscador (MOV-04, MOV-05)
-- [ ] Hoja de periodo y gastos por categoría (MOV-06, MOV-08)
-- [ ] Vista anual con Swift Charts (MOV-07)
+- [x] Componentes: tarjeta, fila de lista, chip, selector segmentado, hoja inferior, teclado numérico (UX-01)
+- [x] Hoja Nuevo movimiento (MOV-01 a MOV-03)
+- [x] Lista agrupada, filtros y buscador (MOV-04, MOV-05)
+- [x] Hoja de periodo y gastos por categoría (MOV-06, MOV-08)
+- [x] Vista anual con Swift Charts (MOV-07)
+
+Notas: la lógica vive en `ViewModels/ResumenMovimientos.swift`, `Calculators/Teclado.swift` y `Utilities/Fechas.swift`, con pruebas en `MovimientosTests`. El target `MisFinanzasUITests` recorre las pantallas con datos de ejemplo (argumento de lanzamiento `-ejemplo`, solo en DEBUG) y guarda capturas en el `.xcresult`.
 
 ## Fase 4 — Fijos
 - [ ] Pantalla Fijos: selector, resúmenes, lista con ✓ por periodo y campana (FIJ-01 a FIJ-05)

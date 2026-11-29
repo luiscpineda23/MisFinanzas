@@ -39,6 +39,10 @@ nonisolated enum PeriodoFinanciero {
         var inicio: Date
         /// Último día incluido (inicio del siguiente − 1 día).
         var fin: Date
+
+        func contiene(_ f: Date, calendar cal: Calendar) -> Bool {
+            f >= inicio && f < cal.date(byAdding: .day, value: 1, to: fin)!
+        }
     }
 
     static func periodo(de fecha: Date, diaInicio: Int, habilAnterior: Bool, calendar cal: Calendar) -> Periodo {

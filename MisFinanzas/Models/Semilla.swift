@@ -1,3 +1,4 @@
+import Foundation
 import SwiftData
 
 /// Datos iniciales: el `Ajustes` único y los tipos de deuda predeterminados. Seguro de llamar en cada arranque.
@@ -15,6 +16,37 @@ enum Semilla {
         }
         try context.save()
     }
+
+    #if DEBUG
+    /// Datos de los diseños para previews y capturas. Se activa con el argumento de lanzamiento `-ejemplo`.
+    static func cargarEjemplo(en context: ModelContext) throws {
+        guard try context.fetchCount(FetchDescriptor<Movimiento>()) == 0 else { return }
+        let cal = Calendar.current
+        let hace = { (dias: Int) in cal.date(byAdding: .day, value: -dias, to: .now)! }
+        let recientes: [(Decimal, Bool, String, Int, String)] = [
+            (186_500, false, "Comida", 0, "Mercado"), (520_000, true, "Freelance", 1, "Proyecto Workana"),
+            (120_000, false, "Transporte", 1, "Gasolina"), (6_280_000, true, "Salario", 3, ""),
+            (84_000, false, "Comida", 3, "Restaurante"),
+        ]
+        for r in recientes {
+            context.insert(Movimiento(monto: r.0, esIngreso: r.1, categoria: r.2, fecha: hace(r.3), nota: r.4))
+        }
+        // Un año de historia para la vista anual.
+        for mes in 1...11 {
+            let f = cal.date(byAdding: .month, value: -mes, to: hace(3))!
+            context.insert(Movimiento(monto: 6_280_000, esIngreso: true, categoria: "Salario", fecha: f))
+            context.insert(Movimiento(monto: 1_400_000, esIngreso: false, categoria: "Vivienda", fecha: f, nota: "Arriendo"))
+            context.insert(Movimiento(monto: Decimal(900_000 + mes * 37_000), esIngreso: false, categoria: "Comida", fecha: f, nota: "Mercado"))
+            context.insert(Movimiento(monto: Decimal(450_000 + mes % 4 * 60_000), esIngreso: false, categoria: "Transporte", fecha: f))
+            context.insert(Movimiento(monto: 260_000, esIngreso: false, categoria: "Servicios", fecha: f, nota: "Servicios públicos"))
+            context.insert(Movimiento(monto: Decimal(180_000 + mes % 3 * 90_000), esIngreso: false, categoria: "Ocio", fecha: f))
+        }
+        let a = try context.fetch(FetchDescriptor<Ajustes>()).first
+        a?.nombre = "Luis Carlos"
+        a?.diaInicio = 20
+        try context.save()
+    }
+    #endif
 
     /// Contenedor en memoria para previews y pruebas.
     static func contenedorDePrueba() -> ModelContainer {
