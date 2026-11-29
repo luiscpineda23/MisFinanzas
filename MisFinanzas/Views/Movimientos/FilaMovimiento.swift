@@ -3,6 +3,8 @@ import SwiftUI
 struct FilaMovimiento: View {
     let m: Movimiento
     var moneda = "COP"
+    /// En Inicio el subtítulo lleva el día: "Hoy · Comida" (INI-06).
+    var conFecha = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -13,7 +15,7 @@ struct FilaMovimiento: View {
                 .background(m.esIngreso ? Color.ingresoFondo : Color.gastoFondo, in: RoundedRectangle(cornerRadius: 13))
             VStack(alignment: .leading, spacing: 1) {
                 Text(m.nota.isEmpty ? m.categoria : m.nota).font(.system(size: 14, weight: .semibold))
-                Text(m.nota.isEmpty ? (m.esIngreso ? "Ingreso" : "Gasto") : m.categoria)
+                Text(subtitulo)
                     .font(.system(size: 12)).foregroundStyle(Color.textoSecundario)
             }
             .lineLimit(1)
@@ -27,6 +29,11 @@ struct FilaMovimiento: View {
         .foregroundStyle(Color.texto)
         .padding(.vertical, 9)
         .accessibilityElement(children: .combine)
+    }
+
+    private var subtitulo: String {
+        let base = m.nota.isEmpty ? (m.esIngreso ? "Ingreso" : "Gasto") : m.categoria
+        return conFecha ? "\(Fechas.tituloDia(m.fecha, hoy: .now)) · \(base)" : base
     }
 
     static func icono(_ m: Movimiento) -> String {

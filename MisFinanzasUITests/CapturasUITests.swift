@@ -82,6 +82,20 @@ final class CapturasUITests: XCTestCase {
         captura("selector-tipo")
     }
 
+    func testInicio() {
+        captura("inicio")
+        app.buttons.matching(NSPredicate(format: "label CONTAINS '–'")).firstMatch.tap()
+        app.buttons["Año"].tap()
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Año 2'")).firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Balance del año"].waitForExistence(timeout: 2))
+        captura("inicio-ano")
+        app.buttons["Perfil y ajustes"].tap()
+        XCTAssertTrue(app.staticTexts["Ajustes"].waitForExistence(timeout: 2))
+        app.buttons["Volver"].tap()
+        app.buttons["Ver todos"].tap()
+        XCTAssertTrue(app.staticTexts["Comprometido este mes"].waitForExistence(timeout: 2))
+    }
+
     private func captura(_ nombre: String) {
         sleep(1) // deja terminar las animaciones
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())

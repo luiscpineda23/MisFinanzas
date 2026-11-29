@@ -16,6 +16,8 @@ final class Deuda {
     var diaPago: Int
     var recordatorio: Bool
     var tipo: TipoDeuda?
+    /// Último "Registrar pago"; si cae en el periodo actual, la cuota no sale en Próximos pagos (INI-04).
+    var ultimoPago: Date?
 
     init(nombre: String, saldo: Decimal, cuota: Decimal, tasa: Double, tipoTasa: TipoTasa = .ea,
          diaPago: Int, recordatorio: Bool = true, tipo: TipoDeuda?) {
@@ -35,8 +37,9 @@ final class Deuda {
     var interesDelMes: Decimal { (saldo * Decimal(tasaMensual)).redondeado() }
 
     /// DEU-11: baja el saldo en el abono a capital del mes (cuota − interés); nunca por debajo de 0.
-    func registrarPago() {
+    func registrarPago(_ fecha: Date = .now) {
         saldo = max(0, saldo + interesDelMes - cuota)
+        ultimoPago = fecha
     }
 
     /// Entrada para `PlanDePago` y los demás cálculos en `Double`.

@@ -72,4 +72,21 @@ enum ResumenMovimientos {
             periodos: periodos.map { p in (p, totales(delAno.filter { p.contiene($0.fecha, calendar: cal) }).gastos) },
             ingresos: t.ingresos, gastos: t.gastos, categorias: gastosPorCategoria(delAno))
     }
+
+    /// Los últimos 5 periodos con su gasto, para el selector (MOV-06).
+    static func opcionesPeriodo(_ ms: [Movimiento], diaInicio: Int, habilAnterior: Bool, hoy: Date = .now,
+                                calendar cal: Calendar = .current) -> [(periodo: PeriodoFinanciero.Periodo, gastos: Decimal)] {
+        PeriodoFinanciero.periodos(hasta: hoy, cantidad: 5, diaInicio: diaInicio, habilAnterior: habilAnterior, calendar: cal).map { p in
+            (p, totales(ms.filter { p.contiene($0.fecha, calendar: cal) }).gastos)
+        }
+    }
+
+    /// El año actual y los años con movimientos, con su ahorro.
+    static func opcionesAno(_ ms: [Movimiento], diaInicio: Int, habilAnterior: Bool, hoy: Date = .now,
+                            calendar cal: Calendar = .current) -> [(ano: Int, ahorro: Decimal)] {
+        let anos = Set(ms.map { cal.component(.year, from: $0.fecha) } + [cal.component(.year, from: hoy)])
+        return anos.sorted(by: >).map { a in
+            (a, ano(ms, ano: a, diaInicio: diaInicio, habilAnterior: habilAnterior, calendar: cal).ahorro)
+        }
+    }
 }

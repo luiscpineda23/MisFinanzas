@@ -53,7 +53,9 @@ struct MovimientosView: View {
         }
         .background(Color.fondo)
         .sheet(isPresented: $selectorAbierto) {
-            SelectorPeriodoView(opcionesPeriodo: opcionesPeriodo, opcionesAno: opcionesAno, actual: actual,
+            SelectorPeriodoView(opcionesPeriodo: ResumenMovimientos.opcionesPeriodo(movimientos, diaInicio: dia, habilAnterior: habil, calendar: cal),
+                                opcionesAno: ResumenMovimientos.opcionesAno(movimientos, diaInicio: dia, habilAnterior: habil, calendar: cal),
+                                actual: actual,
                                 seleccion: vistaActual, diaInicio: dia, moneda: moneda) { vista = $0 }
         }
     }
@@ -106,21 +108,6 @@ struct MovimientosView: View {
                 .padding(.horizontal, 14)
                 .background(Color.superficie, in: RoundedRectangle(cornerRadius: 20))
             }
-        }
-    }
-
-    /// Los últimos 5 periodos con su gasto (MOV-06).
-    private var opcionesPeriodo: [(periodo: PeriodoFinanciero.Periodo, gastos: Decimal)] {
-        PeriodoFinanciero.periodos(hasta: .now, cantidad: 5, diaInicio: dia, habilAnterior: habil, calendar: cal).map { p in
-            (p, ResumenMovimientos.totales(movimientos.filter { p.contiene($0.fecha, calendar: cal) }).gastos)
-        }
-    }
-
-    /// El año actual y los años con movimientos, con su ahorro.
-    private var opcionesAno: [(ano: Int, ahorro: Decimal)] {
-        let anos = Set(movimientos.map { cal.component(.year, from: $0.fecha) } + [cal.component(.year, from: .now)])
-        return anos.sorted(by: >).map { a in
-            (a, ResumenMovimientos.ano(movimientos, ano: a, diaInicio: dia, habilAnterior: habil, calendar: cal).ahorro)
         }
     }
 }

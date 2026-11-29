@@ -33,10 +33,10 @@ struct RaizView: View {
 
     private var pestanas: some View {
         TabView(selection: $pestana) {
-            InicioView().conBarra().tag(Pestana.inicio)
+            InicioView { pestana = $0 }.toolbar(.hidden, for: .tabBar).tag(Pestana.inicio)
             MovimientosView().conBarra().tag(Pestana.movimientos)
             FijosView().conBarra().tag(Pestana.fijos)
-            // Deudas reserva el espacio dentro de su NavigationStack (ver `espacioBarra`).
+            // Inicio y Deudas reservan el espacio dentro de su NavigationStack (ver `espacioBarra`).
             DeudasView().toolbar(.hidden, for: .tabBar).tag(Pestana.deudas)
         }
         .overlay(alignment: .bottom) {

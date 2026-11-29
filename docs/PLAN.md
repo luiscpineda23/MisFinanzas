@@ -54,8 +54,10 @@ Notas: los totales usan el monto mensualizado (un quincenal de 100.000 pesa 200.
 Notas: la estrategia (Avalancha/Bola de nieve) se comparte entre la lista y el plan y se recuerda (`@AppStorage`). "Registrar pago" pide confirmación y baja el saldo en cuota − interés del mes; no crea un movimiento. La misma hoja sirve para editar y eliminar; si el saldo editado supera el monto inicial, el monto inicial sube. Los recordatorios de cuotas (3 días antes) van en `Notificaciones.sincronizar` junto con los de fijos. Cada pantalla apilada en un NavigationStack reserva el alto de la barra de pestañas con `espacioBarra()`.
 
 ## Fase 6 — Inicio
-- [ ] Saludo, periodo, avatar (INI-01, INI-02)
-- [ ] Balance, próximos pagos, intereses del mes, último movimiento (INI-03 a INI-06)
+- [x] Saludo, periodo, avatar (INI-01, INI-02)
+- [x] Balance, próximos pagos, intereses del mes, último movimiento (INI-03 a INI-06)
+
+Notas: el periodo de Inicio usa el mismo selector de Movimientos (mes financiero o año) y cambia el balance. Próximos pagos junta gastos fijos y cuotas; se ocultan los fijos marcados en el periodo y las cuotas con "Registrar pago" en el periodo (`Deuda.ultimoPago`). El avatar abre `AjustesView`, provisional hasta la Fase 7.
 
 ## Fase 7 — Ajustes
 - [ ] Nombre, mes financiero, Face ID, apariencia, notificaciones, tipos de deuda (AJU-01 a AJU-07, PER-01, PER-05)
