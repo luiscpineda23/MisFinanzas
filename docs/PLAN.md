@@ -60,7 +60,9 @@ Notas: la estrategia (Avalancha/Bola de nieve) se comparte entre la lista y el p
 Notas: el periodo de Inicio usa el mismo selector de Movimientos (mes financiero o año) y cambia el balance. Próximos pagos junta gastos fijos y cuotas; se ocultan los fijos marcados en el periodo y las cuotas con "Registrar pago" en el periodo (`Deuda.ultimoPago`). El avatar abre `AjustesView`, provisional hasta la Fase 7.
 
 ## Fase 7 — Ajustes
-- [ ] Nombre, mes financiero, Face ID, apariencia, notificaciones, tipos de deuda (AJU-01 a AJU-07, PER-01, PER-05)
+- [x] Nombre, mes financiero, Face ID, apariencia, notificaciones, tipos de deuda (AJU-01 a AJU-07, PER-01, PER-05)
+
+Notas: Face ID solo se activa si el iPhone puede autenticar (biometría o código). Al activar notificaciones se pide permiso; si el usuario lo niega, el interruptor vuelve a apagado con un aviso. Cambiar el día de inicio o el día hábil reprograma los recordatorios. La moneda es de solo lectura hasta la Fase 8. Tipos de deuda: lista con uso; se pueden borrar los que no tienen deudas.
 
 ## Fase 8 — Multimoneda
 - [ ] Moneda base en Ajustes (MON-01, AJU-05)

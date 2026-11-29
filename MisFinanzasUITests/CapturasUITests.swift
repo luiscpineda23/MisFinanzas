@@ -96,6 +96,18 @@ final class CapturasUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Comprometido este mes"].waitForExistence(timeout: 2))
     }
 
+    func testAjustes() {
+        app.buttons["Perfil y ajustes"].tap()
+        XCTAssertTrue(app.staticTexts["Tu mes financiero"].waitForExistence(timeout: 2))
+        captura("ajustes")
+        app.buttons["Día siguiente"].tap()
+        XCTAssertTrue(app.staticTexts["Día de inicio 21"].exists)
+        app.swipeUp()
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Tipos de deuda'")).firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Tarjeta de crédito"].waitForExistence(timeout: 2))
+        captura("tipos-deuda")
+    }
+
     private func captura(_ nombre: String) {
         sleep(1) // deja terminar las animaciones
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())

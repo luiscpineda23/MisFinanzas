@@ -66,6 +66,18 @@ nonisolated enum PeriodoFinanciero {
         return resultado
     }
 
+    /// −/+ del día de inicio, de 1 a 28 con vuelta (PER-01).
+    static func moverDia(_ dia: Int, _ delta: Int) -> Int {
+        (dia - 1 + delta + 28) % 28 + 1
+    }
+
+    /// "Tu próximo periodo empieza en N días (20 dic)" (PER-05).
+    static func textoProximo(de p: Periodo, hoy: Date, calendar cal: Calendar) -> String {
+        let siguiente = cal.date(byAdding: .day, value: 1, to: p.fin)!
+        let n = cal.dateComponents([.day], from: cal.startOfDay(for: hoy), to: siguiente).day ?? 0
+        return "Tu próximo periodo empieza en \(n) \(n == 1 ? "día" : "días") (\(Fechas.corta(siguiente, calendar: cal)))"
+    }
+
     private static func inicio(mes: Date, _ diaInicio: Int, _ habilAnterior: Bool, _ cal: Calendar) -> Date {
         var f = cal.date(byAdding: .day, value: diaInicio - 1, to: mes)!
         while habilAnterior && (cal.isDateInWeekend(f) || FestivosColombia.esFestivo(f, calendar: cal)) {

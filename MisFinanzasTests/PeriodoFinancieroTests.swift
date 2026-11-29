@@ -66,4 +66,20 @@ final class PeriodoFinancieroTests: XCTestCase {
         let ps = PeriodoFinanciero.periodos(hasta: d(2026, 11, 29), cantidad: 3, diaInicio: 20, habilAnterior: false, calendar: cal)
         XCTAssertEqual(ps.map(\.inicio), [d(2026, 11, 20), d(2026, 10, 20), d(2026, 9, 20)])
     }
+
+    func testMoverDiaDaLaVuelta() {
+        XCTAssertEqual(PeriodoFinanciero.moverDia(1, -1), 28)
+        XCTAssertEqual(PeriodoFinanciero.moverDia(28, 1), 1)
+        XCTAssertEqual(PeriodoFinanciero.moverDia(20, 1), 21)
+    }
+
+    func testTextoProximoPeriodo() {
+        // Perfil.dc.html: inicio el 20, hoy 29 nov → empieza en 21 días (20 dic).
+        let p = PeriodoFinanciero.periodo(de: d(2026, 11, 29), diaInicio: 20, habilAnterior: false, calendar: cal)
+        XCTAssertEqual(PeriodoFinanciero.textoProximo(de: p, hoy: d(2026, 11, 29), calendar: cal),
+                       "Tu próximo periodo empieza en 21 días (20 dic)")
+        let manana = PeriodoFinanciero.periodo(de: d(2026, 12, 19), diaInicio: 20, habilAnterior: false, calendar: cal)
+        XCTAssertEqual(PeriodoFinanciero.textoProximo(de: manana, hoy: d(2026, 12, 19), calendar: cal),
+                       "Tu próximo periodo empieza en 1 día (20 dic)")
+    }
 }
