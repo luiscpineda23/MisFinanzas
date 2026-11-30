@@ -39,7 +39,7 @@ Proyecto de portafolio construido con **Swift**, **SwiftUI** y arquitectura **MV
 ### ⚙️ Ajustes
 - Nombre con el que la app te saluda.
 - **Mes financiero:** día de inicio (1–28) y opción de usar el día hábil anterior si cae en fin de semana o festivo.
-- Face ID, apariencia (claro / oscuro / automático), moneda base, notificaciones y tipos de deuda.
+- Face ID, apariencia (claro / oscuro / automático), moneda base, **idioma (español / inglés)**, notificaciones y tipos de deuda.
 
 ### 💱 Multimoneda
 - Moneda base elegible (COP, USD, EUR, MXN o GBP); todo el formato la usa.
@@ -55,21 +55,21 @@ Proyecto de portafolio construido con **Swift**, **SwiftUI** y arquitectura **MV
 
 ```swift
 // Tasa efectiva anual → tasa mensual
-let tasaMensual = pow(1 + tasaEA, 1.0 / 12.0) - 1
+let monthlyRate = pow(1 + annualRate, 1.0 / 12.0) - 1
 // MV (mes vencido) ya es una tasa mensual: se usa directa
-let tasaMensual = tasaMV
+let monthlyRate = mvRate
 
 // Interés del mes y abono a capital
-let interesDelMes = saldo * tasaMensual
-let abonoACapital = cuota - interesDelMes
+let monthlyInterest = balance * monthlyRate
+let towardPrincipal = installment - monthlyInterest
 
 // Meses para terminar (cuota fija)
-let meses = ceil(-log(1 - tasaMensual * saldo / cuota) / log(1 + tasaMensual))
+let months = ceil(-log(1 - monthlyRate * balance / installment) / log(1 + monthlyRate))
 ```
 
 **Plan de pago:** cada mes se causan intereses en todas las deudas, se pagan las cuotas mínimas y el dinero restante (abono extra + cuotas liberadas de deudas ya terminadas) se aplica a la deuda prioritaria según la estrategia.
 
-**Mes financiero:** un movimiento con fecha `f` pertenece al periodo que inicia en el último día `diaInicio` ≤ `f` y termina el día anterior al siguiente inicio. Con la opción de día hábil anterior, si el inicio cae en sábado, domingo o **festivo de Colombia** (fijos, trasladados al lunes por la Ley Emiliani y los que dependen de la Pascua), el periodo empieza el día hábil anterior. Ejemplo: el 20 de diciembre de 2026 es domingo, así que el periodo empieza el viernes 18.
+**Mes financiero:** un movimiento con fecha `date` pertenece al periodo que inicia en el último día `startDay` ≤ `date` y termina el día anterior al siguiente inicio. Con la opción de día hábil anterior, si el inicio cae en sábado, domingo o **festivo de Colombia** (fijos, trasladados al lunes por la Ley Emiliani y los que dependen de la Pascua), el periodo empieza el día hábil anterior. Ejemplo: el 20 de diciembre de 2026 es domingo, así que el periodo empieza el viernes 18.
 
 **Préstamo sin intereses:** con tasa 0, los meses restantes son `ceil(saldo / cuota)`.
 
@@ -94,18 +94,19 @@ let meses = ceil(-log(1 - tasaMensual * saldo / cuota) / log(1 + tasaMensual))
 ```
 MisFinanzas/
 ├── App/                   # Punto de entrada, pestañas, bloqueo con Face ID
-├── Models/                # Movimiento, Fijo, Deuda, TipoDeuda, Ajustes (SwiftData)
+├── Models/                # Transaction, FixedItem, Debt, DebtType, AppSettings (SwiftData)
 ├── ViewModels/            # Lógica de presentación por módulo
 ├── Views/
-│   ├── Inicio/
-│   ├── Movimientos/
-│   ├── Fijos/
-│   ├── Deudas/            # Lista, detalle, nueva deuda, plan de pago
-│   ├── Ajustes/
-│   └── Componentes/       # Tarjetas, selector segmentado, hoja inferior, teclado
+│   ├── Home/
+│   ├── Transactions/
+│   ├── FixedItems/
+│   ├── Debts/             # Lista, detalle, nueva deuda, plan de pago
+│   ├── Settings/
+│   └── Components/        # Tarjetas, selector segmentado, hoja inferior, teclado
 ├── Services/              # Notificaciones locales, tasas de cambio
 ├── Calculators/           # Intereses, proyecciones, plan de pago, periodos (lógica pura)
-└── Utilities/             # Formato de moneda COP, fechas, extensiones
+├── Utilities/             # Formato de moneda COP, fechas, idioma, extensiones
+└── Localizable.xcstrings  # Textos en español (base) e inglés
 MisFinanzasTests/          # Pruebas unitarias
 MisFinanzasUITests/        # Recorridos de UI que generan capturas
 docs/
@@ -125,7 +126,7 @@ cd MisFinanzas
 open MisFinanzas.xcodeproj
 ```
 
-Para ver la app con datos de ejemplo (solo en Debug, en memoria), activa el argumento de arranque `-ejemplo` en *Product → Scheme → Edit Scheme → Run → Arguments*.
+Para ver la app con datos de ejemplo (solo en Debug, en memoria), activa el argumento de arranque `-sample` en *Product → Scheme → Edit Scheme → Run → Arguments*.
 
 ## 🧪 Pruebas
 

@@ -36,7 +36,7 @@ Reglas:
 - [x] Hoja de periodo y gastos por categoría (MOV-06, MOV-08)
 - [x] Vista anual con Swift Charts (MOV-07)
 
-Notas: la lógica vive en `ViewModels/ResumenMovimientos.swift`, `Calculators/Teclado.swift` y `Utilities/Fechas.swift`, con pruebas en `MovimientosTests`. El target `MisFinanzasUITests` recorre las pantallas con datos de ejemplo (argumento de lanzamiento `-ejemplo`, solo en DEBUG) y guarda capturas en el `.xcresult`.
+Notas: la lógica vive en `ViewModels/TransactionSummary.swift`, `Calculators/Keypad.swift` y `Utilities/DateText.swift`, con pruebas en `TransactionsTests`. El target `MisFinanzasUITests` recorre las pantallas con datos de ejemplo (argumento de lanzamiento `-sample`, solo en DEBUG) y guarda capturas en el `.xcresult`.
 
 ## Fase 4 — Fijos
 - [x] Pantalla Fijos: selector, resúmenes, lista con ✓ por periodo y campana (FIJ-01 a FIJ-05)
@@ -79,3 +79,11 @@ Notas: monedas COP, USD, EUR, MXN y GBP. La caché (Caches/tasas.json) se usa si
 - [x] Diseños: enlaces `*Oscuro.dc.html` rotos en `docs/disenos/oscuro/`
 
 Notas: los textos usan `.fuente(tamaño, peso)` (`@ScaledMetric`), que respeta Dynamic Type hasta XXXL; los tamaños de accesibilidad se limitan a XXXL. Con Reducir movimiento: entrada solo con fundido, sin escala al presionar, y el segmentado, el ✓ y el reordenamiento cambian sin animar.
+
+## Fase 10 — Idiomas
+- [x] Idioma en Ajustes, junto a la moneda: español o inglés (AJU-08)
+- [x] Todos los textos en `Localizable.xcstrings` (español como base) y el permiso de Face ID en `InfoPlist.xcstrings`
+
+Notas: las claves son semánticas, en mayúsculas (`HI_USER` → "Hola, %@" / "Hi, %@"), y el código usa los símbolos que Xcode genera del catálogo (`Text(.hiUser(name))`, `String(.today, locale:)`); para un texto nuevo se agrega la clave al catálogo con su valor en español e inglés y luego se usa su símbolo. Ningún texto visible va como literal en el código (los símbolos y números van con `Text(verbatim:)`). El idioma se aplica con `.environment(\.locale)` en la raíz, así que cambia sin reiniciar. Lo que se arma como `String` (fechas, "En 3 días", avisos, notificaciones) recibe el `locale` y usa `String(_:locale:)`. Las categorías y los tipos de deuda predeterminados se siguen guardando en español y se traducen al mostrarlos; la búsqueda acepta los dos nombres. Los montos mantienen el formato es_CO ($ 2.450.000) en los dos idiomas. `AppSettings.language` es opcional porque SwiftData no rellena un enum nuevo en bases existentes (nil = español).
+
+Nota: el código (tipos, propiedades, funciones, variables, ids de notificación y claves de `@AppStorage`) está en inglés; los comentarios y la documentación siguen en español. Los datos visibles guardados (categorías, tipos de deuda predeterminados) siguen en español y se traducen al mostrarlos. Al renombrar los modelos de SwiftData la app usa un store nuevo (`MisFinanzas.store`), así que empieza sin datos.

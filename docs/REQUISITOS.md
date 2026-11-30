@@ -107,6 +107,7 @@ Cada requisito tiene un ID, su fuente y un criterio de aceptación (**CA**). El 
 | AJU-05 | Moneda base (MON-01). | R, P:Perfil | — |
 | AJU-06 | Notificaciones: activar o desactivar todas y pedir permiso. | R, P:Perfil | Al desactivar, se cancelan todas las pendientes. |
 | AJU-07 | Tipos de deuda: cantidad y acceso a la lista. | R, P:Perfil | Muestra el número de tipos. |
+| AJU-08 | Idioma: español o inglés; todos los textos de la app localizados. | Usuario | Cambiarlo traduce toda la app al instante, sin reiniciarla, con fechas y porcentajes del idioma; las categorías y los tipos predeterminados también se traducen. Por defecto, el idioma del sistema. |
 
 ## MON — Multimoneda
 
